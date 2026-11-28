@@ -1,0 +1,33 @@
+app_profile:
+  name_draft: "PauseFlow"
+  category: "Utilities"
+  target_niche: "Mindful screen time interceptor and impulsive social media app launch blocker using breathing friction"
+  reference_apps:
+    - "one sec"
+    - "Opal"
+    - "ScreenZen"
+    - "Roots"
+target_market:
+  primary_regions: ["US", "CA", "EU", "VN"]
+  user_demographics: "Young professionals, students, and knowledge workers aged 18-35 struggling with doomscrolling on TikTok, Instagram, and X"
+  pain_points_to_solve:
+    - "Apple Screen Time is too easy to ignore or bypass impulsively"
+    - "Competitor blockers like Opal are expensive or require complex setup/Shortcuts"
+    - "Users want privacy-first on-device blocking without creating accounts or cloud tracking"
+technical_constraints:
+  stack: "Swift 6, SwiftUI, SwiftData"
+  on_device_only: true
+  zero_server_cost: true
+  ios_native_capabilities:
+    - "FamilyControls"
+    - "DeviceActivity"
+    - "ManagedSettings"
+    - "StoreKit 2"
+    - "WidgetKit"
+monetization_target:
+  target_mrr: "$5,000"
+  pricing_strategy: "hard_paywall"
+  price_points:
+    weekly: "$4.99"
+    annual: "$39.99"
+    lifetime: "$79.99"
