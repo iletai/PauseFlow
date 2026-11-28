@@ -30,6 +30,7 @@ PauseFlow is a mindful app interceptor for iPhone (18-35 year olds who open TikT
 | Generate the project | `xcodegen generate` |
 | Build | `xcodebuild -scheme PauseFlow-Dev -destination 'platform=iOS Simulator,name=iPhone 17' build` |
 | Test | `xcodebuild -scheme PauseFlow-Dev -destination 'platform=iOS Simulator,name=iPhone 17' test` |
+| Run on the owner's iPhone | `scripts/run-device.sh [dev|staging|prod]` (device name prefix `DEVICE`, default `Tài`) |
 | Lint / format | `swiftlint --strict --quiet` · `swiftformat .` |
 
 Heavy builds and screenshots run on GitHub Actions, not locally.
