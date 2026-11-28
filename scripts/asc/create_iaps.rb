@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 # Create the in-app purchases of an ASC app from the project's .storekit file (single source of truth).
-# Idempotent: a product that already exists is skipped. Each new product gets availability (all territories),
+# Idempotent: a product that already exists is skipped. Each new product gets availability (all territories except China mainland),
 # the USD base price and every localization from the storekit file. It never submits anything for review.
 # Usage: bundle exec ruby scripts/asc/create_iaps.rb <asc_app_id> <env_bundle_id> <path/to/App.storekit> [--dry-run]
 # Types: NonConsumable and Consumable only (subscriptions need a group: do those by hand).
@@ -54,7 +54,8 @@ products.each do |p|
 end
 
 existing = pages(conn, token, "/v1/apps/#{app_id}/inAppPurchasesV2?limit=200&fields%5BinAppPurchases%5D=productId").to_h { |i| [i.dig("attributes", "productId"), i["id"]] }
-territories = pages(conn, token, "/v1/territories?limit=200").map { |t| t["id"] }
+# China mainland is excluded to match the app (Security Assessment + AIGC filing needed).
+territories = pages(conn, token, "/v1/territories?limit=200").map { |t| t["id"] }.reject { |t| t == "CHN" }
 
 products.each do |p|
   product_id = p["productID"].sub(dev_prefix, "#{bundle_id}.")
