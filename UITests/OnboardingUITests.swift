@@ -32,7 +32,8 @@ final nonisolated class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["help.root"].waitForExistence(timeout: 10))
 
         app.buttons["BackButton"].tap()
-        XCTAssertTrue(app.buttons["settings.about"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["settings.done"].waitForExistence(timeout: 10))
+        if !app.buttons["settings.about"].waitForExistence(timeout: 2) { app.swipeUp() }  // About is the last row
         app.buttons["settings.about"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["about.root"].waitForExistence(timeout: 10))
     }

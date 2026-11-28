@@ -7,6 +7,9 @@ enum Store {
     static let groupID = AppConfiguration.string("SUBSCRIPTION_GROUP_ID") ?? ""
     static let lifetimeID = "\(AppConfiguration.bundleIdentifier).pro.lifetime"
 
+    /// False when the group id is missing or the device cannot make payments (the paywall shows `paywall.unavailable`).
+    static var purchasesAvailable: Bool { !groupID.isEmpty && AppStore.canMakePayments }
+
     /// For gates outside SwiftUI (widgets, background work). Views read `\.isPro` instead.
     static func hasPro() async -> Bool {
         for await result in Transaction.currentEntitlements {
