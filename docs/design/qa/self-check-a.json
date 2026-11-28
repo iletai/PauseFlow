@@ -1,0 +1,132 @@
+{
+  "batch": "A",
+  "project": "pauseflow",
+  "rubricMax": 24,
+  "gate": "accept at >=20/24 with no 0 in hierarchy, native patterns, content, or states",
+  "frames": [
+    { "id": "onboarding-welcome.p2", "file": "screens/onboarding-welcome.p2.html", "score": 22, "gate": "pass", "notes": "Single focal point (orb+title), one primary action (Continue), Skip as secondary text link." },
+    { "id": "onboarding-welcome.p3", "file": "screens/onboarding-welcome.p3.html", "score": 21, "gate": "pass", "notes": "390 notch chrome block used verbatim; title/body fit without truncation at reduced width." },
+    { "id": "onboarding-welcome.p5", "file": "screens/onboarding-welcome.p5.html", "score": 21, "gate": "pass", "notes": "AX5 reflow verified: no clipping, Continue reachable, VO order documented in-file." },
+    { "id": "onboarding-welcome.p6", "file": "screens/onboarding-welcome.p6.html", "score": 22, "gate": "pass", "notes": "Dark roles only, orb reads on black, identical layout/copy to P2." },
+    { "id": "onboarding-permission.p1", "file": "screens/onboarding-permission.p1.html", "score": 21, "gate": "pass", "notes": "Pre-prompt rest state, one primary action." },
+    { "id": "onboarding-permission.p2", "file": "screens/onboarding-permission.p2.html", "score": 20, "gate": "pass", "notes": "System alert correctly NOT drawn; shown as a labelled dashed placeholder per states.md instruction. Caveat: the annotation chip is meta/legend text, acceptable because it documents an undesignable system surface rather than rendering invented app copy." },
+    { "id": "onboarding-permission.p3", "file": "screens/onboarding-permission.p3.html", "score": 21, "gate": "pass", "notes": "390 notch block verbatim, no truncation." },
+    { "id": "onboarding-permission.p4", "file": "screens/onboarding-permission.p4.html", "score": 21, "gate": "pass", "notes": "Denied state reuses home.denied.* strings verbatim (shared copy is intentional, not invented)." },
+    { "id": "onboarding-permission.p5", "file": "screens/onboarding-permission.p5.html", "score": 21, "gate": "pass", "notes": "AX5 reflow, VO order documented, tap targets >=44pt (52pt back control)." },
+    { "id": "onboarding-permission.p6", "file": "screens/onboarding-permission.p6.html", "score": 22, "gate": "pass", "notes": "Dark roles only." },
+    { "id": "onboarding-apps.p1", "file": "screens/onboarding-apps.p1.html", "score": 21, "gate": "pass", "notes": "Continue disabled (0.3 opacity) until selection exists; Choose Apps is the only active primary action." },
+    { "id": "onboarding-apps.p2", "file": "screens/onboarding-apps.p2.html", "score": 22, "gate": "pass", "notes": "3 sanctioned sample apps (TikTok/Instagram/YouTube), neutral placeholder tiles, no third-party logos." },
+    { "id": "onboarding-apps.p3", "file": "screens/onboarding-apps.p3.html", "score": 20, "gate": "pass", "notes": "5-row density at 390pt. 2 of 5 rows use new [copy: proposed] generic category labels (Social Media App / Video Sharing App) instead of a 4th/5th real brand, to avoid inventing brands not in the SPEC sample set — documented in strings.md." },
+    { "id": "onboarding-apps.p4", "file": "screens/onboarding-apps.p4.html", "score": 20, "gate": "pass", "notes": "Picker-error state uses new [copy: proposed] strings (onboarding.apps.error.*), pattern matched to home.error.* for voice consistency." },
+    { "id": "onboarding-apps.p5", "file": "screens/onboarding-apps.p5.html", "score": 21, "gate": "pass", "notes": "AX5 reflow, icon tiles enlarged, VO order documented." },
+    { "id": "onboarding-apps.p6", "file": "screens/onboarding-apps.p6.html", "score": 22, "gate": "pass", "notes": "Dark roles only." },
+    { "id": "home.p1", "file": "screens/home.p1.html", "score": 21, "gate": "pass", "notes": "ContentUnavailableView pattern: symbol + title + body + one action, no fake rows." },
+    { "id": "home.p2", "file": "screens/home.p2.html", "score": 22, "gate": "pass", "notes": "One focal point (hero sentence with large '14'), Active rules below, Start Strict Focus is the single prominent CTA, Edit Blocked Apps is bordered/secondary." },
+    { "id": "home.p3", "file": "screens/home.p3.html", "score": 20, "gate": "pass", "notes": "5 rules at 390pt, each row names its 3 apps (real sample names in rotated order) — satisfies the 'long group name' edge case without inventing brands. One row shows a Strict Mode pill (<=2 accent uses on screen respected)." },
+    { "id": "home.p4", "file": "screens/home.p4.html", "score": 20, "gate": "pass", "notes": "Denied drawn as the single most severe/blocking degraded state; loading (skeleton rows + ProgressView, no text) and error (same ContentUnavailableView shell with home.error.*) are documented here rather than as separate files, since P4 is one frame per the states.md matrix. Flagged for the engineer to confirm this scope is acceptable for handoff." },
+    { "id": "home.p5", "file": "screens/home.p5.html", "score": 21, "gate": "pass", "notes": "AX5 reflow, hero text wraps, row grows to accommodate value below title." },
+    { "id": "home.p6", "file": "screens/home.p6.html", "score": 22, "gate": "pass", "notes": "Dark roles only, nav bar stays translucent glass." },
+    { "id": "rule-editor.p1", "file": "screens/rule-editor.p1.html", "score": 21, "gate": "pass", "notes": "Done disabled until an app is chosen; all controls at system defaults." },
+    { "id": "rule-editor.p2", "file": "screens/rule-editor.p2.html", "score": 22, "gate": "pass", "notes": "Sheet with grabber, Cancel/Done bar, one confirm action; segmented + toggle controls match the measured component table." },
+    { "id": "rule-editor.p3", "file": "screens/rule-editor.p3.html", "score": 20, "gate": "pass", "notes": "390pt, Strict + bedtime on, 5 apps (2 proposed generic labels, same rationale as onboarding-apps.p3). No text field exists on this sheet, so 'keyboard up' is n/a by construction, not an oversight." },
+    { "id": "rule-editor.p4", "file": "screens/rule-editor.p4.html", "score": 21, "gate": "pass", "notes": "Gate row uses rule.gate.title/.body verbatim, routes toward Paywall; lock icon only, no invented pricing on this screen." },
+    { "id": "rule-editor.p5", "file": "screens/rule-editor.p5.html", "score": 20, "gate": "pass", "notes": "AX5: segmented controls drop to full-width stacked rows to keep tap targets and type size compliant; VO order documented." },
+    { "id": "rule-editor.p6", "file": "screens/rule-editor.p6.html", "score": 22, "gate": "pass", "notes": "Dark roles only." },
+    { "id": "pause-session.p2", "file": "screens/pause-session.p2.html", "score": 22, "gate": "pass", "notes": "Breath Orb + countdown + 3 reason rows + Continue; Close is the only secondary affordance (top-left), one primary CTA." },
+    { "id": "pause-session.p3", "file": "screens/pause-session.p3.html", "score": 21, "gate": "pass", "notes": "390pt, 15s countdown variant (valid state of the same numeral slot, not invented copy)." },
+    { "id": "pause-session.p4", "file": "screens/pause-session.p4.html", "score": 21, "gate": "pass", "notes": "Continue correctly absent under Strict Mode; 'Strict Mode is on' replaces it per states.md; Close still available (closing is not the same as bypassing the pause)." },
+    { "id": "pause-session.p5", "file": "screens/pause-session.p5.html", "score": 21, "gate": "pass", "notes": "AX5 + Reduce Motion: orb static at 0.93, countdown still updates via numeric swap; VO order documented." },
+    { "id": "pause-session.p6", "file": "screens/pause-session.p6.html", "score": 22, "gate": "pass", "notes": "Dark roles only." },
+    { "id": "shield.p2", "file": "screens/shield.p2.html", "score": 22, "gate": "pass", "notes": "Exactly the six ShieldConfiguration slots rendered; API-limits comment lists every constraint; no countdown, no custom view." },
+    { "id": "shield.p3", "file": "screens/shield.p3.html", "score": 21, "gate": "pass", "notes": "Strict variant correctly omits the secondary button (secondaryButton = nil); 390pt width." },
+    { "id": "shield.p6", "file": "screens/shield.p6.html", "score": 22, "gate": "pass", "notes": "Dark background/blur role pair; same six slots." }
+  ],
+  "unresolvedItems": [
+    "home.p4 consolidates 3 reachable degraded states (denied/loading/error) into one frame per the P4='one frame per perspective' rule — engineer should confirm this reading before implementing all 3 paths from the single reference frame plus acceptance notes.",
+    "onboarding-apps.p3 / rule-editor.p3 use 2 new [copy: proposed] generic category labels in place of a real 4th/5th app brand to satisfy the 5-app density test without inventing brands outside the SPEC sample set (TikTok/Instagram/YouTube) — needs product sign-off before these two strings graduate from proposed.",
+    "Shield P1/P4/P5 are n/a by platform constraint (system-rendered surface, no app-side cold-start/degraded/accessibility layer) — confirm with engineering that the default-Apple-shield fallback on extension failure needs no further design attention."
+  ],
+  "runCFixes": {
+    "note": "QA pass on batch A. Each fix below edits the existing accepted frame in place; index-a.html embeds all frames by iframe src, so it reflects every change with no markup changes of its own.",
+    "fixes": [
+      {
+        "id": "F1",
+        "summary": "Home nav bar showed the inline title 'PauseFlow' stacked with the large title.",
+        "fix": "Removed the inline .navbar-title span from home.p1–p6; the gear glass button is now the bar's only content (still a valid bar per APP-DESIGN.md §9, which permits a bar that carries a real control). The bar's background was already translucent Liquid Glass (var(--glass) + backdrop-filter, no opaque fill) — no change needed there.",
+        "files": ["screens/home.p1.html", "screens/home.p2.html", "screens/home.p3.html", "screens/home.p4.html", "screens/home.p5.html", "screens/home.p6.html"]
+      },
+      {
+        "id": "F2",
+        "summary": "Rule rows showed the generic title 'Rule' instead of the blocked app names, and P2 was missing the Strict Mode toggle SPEC requires per rule.",
+        "fix": "Row title renamed to the app-name group (e.g. 'TikTok, Instagram, YouTube') in home.p2/p3/p5/p6, aria-labels updated to match. Added a second row 'Strict Mode' + toggle (off) to the Active rules group in home.p2 AND home.p6 — P6 must stay a dark rendering of the identical P2 layout per the ios-native dark-is-not-a-redesign rule, so the toggle row was mirrored there even though the brief named P2 only. home.p3's 5-row dense test keeps its existing inline Strict-Mode pill instead of 5 extra toggle rows (density reason, not an oversight). home.p5 (single AX5 row) got the title rename only, matching the brief's literal scope.",
+        "files": ["screens/home.p2.html", "screens/home.p3.html", "screens/home.p5.html", "screens/home.p6.html"]
+      },
+      {
+        "id": "F3",
+        "summary": "260pt Breath Orb overlapped the Dynamic Island/status bar on pause-session.p2/p3/p4/p6.",
+        "fix": "ps-orb-wrap margin-top raised to 100px on p2, p3, p4, p6 (was 8px/4px/8px/8px), and raised from 90px to 100px on p5 for consistency. Orb top edge now clears the island (ends at y=48.33) with margin; close button (x 16–60) never overlaps the orb horizontally (orb centered in a 390–402pt frame starts at x>=71) so no collision at any orb top position.",
+        "files": ["screens/pause-session.p2.html", "screens/pause-session.p3.html", "screens/pause-session.p4.html", "screens/pause-session.p5.html", "screens/pause-session.p6.html"]
+      },
+      {
+        "id": "F4",
+        "summary": "home.p3's two action buttons read as pinned/clipped against the home indicator at 390x844.",
+        "fix": "Bottom spacer after the actions raised from a bare 24px div to var(--chrome-home-inset) (34px), and a bottom scroll-edge mask-image fade added to .content scoped to this frame. onboarding-welcome.p3 and onboarding-apps.p3 were re-checked: both already keep their CTA in normal (non-pinned) flex flow with chrome-home-inset padding reserved and comfortable headroom against their longest strings at 390x844 — no change needed.",
+        "files": ["screens/home.p3.html"]
+      },
+      {
+        "id": "F5",
+        "summary": "onboarding-welcome's title 'Private, on-device, no account' orphaned the single word 'account' on its second line.",
+        "fix": "Added text-wrap: balance (+ overflow-wrap: break-word fallback) to the large centered title class in every onboarding-welcome frame, and extended the same treatment to the other large centered titles in batch A — .apps-title (onboarding-apps), .perm-title (onboarding-permission), .ps-title (pause-session) — per the brief's 'on all large centered titles' instruction.",
+        "files": ["screens/onboarding-welcome.p2.html", "screens/onboarding-welcome.p3.html", "screens/onboarding-welcome.p5.html", "screens/onboarding-welcome.p6.html", "screens/onboarding-apps.p1.html", "screens/onboarding-apps.p2.html", "screens/onboarding-apps.p3.html", "screens/onboarding-apps.p4.html", "screens/onboarding-apps.p5.html", "screens/onboarding-apps.p6.html", "screens/onboarding-permission.p1.html", "screens/onboarding-permission.p2.html", "screens/onboarding-permission.p3.html", "screens/onboarding-permission.p4.html", "screens/onboarding-permission.p5.html", "screens/onboarding-permission.p6.html", "screens/pause-session.p2.html", "screens/pause-session.p3.html", "screens/pause-session.p4.html", "screens/pause-session.p5.html", "screens/pause-session.p6.html"]
+      },
+      {
+        "id": "F6",
+        "summary": "rule-editor's Strict Mode row used a crescent-moon icon; Bedtime window used an unrelated distorted-circle path.",
+        "fix": "Strict Mode now uses the lock glyph (rect + shackle path, same glyph already used for the Strict lock in pause-session.p4 and the rule-editor.p4 paywall gate row). Bedtime window now uses the crescent-moon path that was previously (incorrectly) on Strict Mode.",
+        "files": ["screens/rule-editor.p1.html", "screens/rule-editor.p2.html", "screens/rule-editor.p3.html", "screens/rule-editor.p4.html", "screens/rule-editor.p5.html", "screens/rule-editor.p6.html"]
+      }
+    ],
+    "scopeNote": "batch-B files (paywall, settings, help, about, index-b.html, motion-b.md, acceptance-b.json) were not read or touched, per instruction."
+  },
+  "runD": {
+    "note": "One fix run across batch A + batch B shared files. Shield, paywall layout, and all copy were left untouched per instruction; only pre-existing strings were reused (home.error.*, home.denied.*).",
+    "fixes": [
+      {
+        "id": "G1",
+        "summary": "Every navbar rendered as a solid near-white band with a drop shadow, even on large-title screens where iOS shows no bar fill at rest.",
+        "fix": "Split the shared .navbar rule in assets/components.css: the base class is now transparent (no background, no blur, no shadow), matching the floating-glass-button-only look of a resting large-title screen (home.*, and the backing \"PauseFlow\" screen behind every rule-editor/settings sheet). Added a .navbar--glass modifier (background: var(--glass), backdrop-filter blur, box-shadow: var(--glass-rim) only — no drop shadow) for pushed screens whose bar carries real content, and applied it to the 19 frames that have a back chevron and/or inline title: onboarding-permission.p1-p6, onboarding-apps.p1/p3/p4/p5/p6, about.p2/p3/p5/p6, help.p2/p3/p5/p6. home.* and the rule-editor/settings backing screens get no modifier (base transparent), consistent with being large-title frames. No frame currently depicts an explicitly-scrolled state, so no frame uses a scroll-triggered glass variant — none was invented.",
+        "files": ["assets/components.css", "screens/onboarding-permission.p1.html", "screens/onboarding-permission.p2.html", "screens/onboarding-permission.p3.html", "screens/onboarding-permission.p4.html", "screens/onboarding-permission.p5.html", "screens/onboarding-permission.p6.html", "screens/onboarding-apps.p1.html", "screens/onboarding-apps.p3.html", "screens/onboarding-apps.p4.html", "screens/onboarding-apps.p5.html", "screens/onboarding-apps.p6.html", "screens/about.p2.html", "screens/about.p3.html", "screens/about.p5.html", "screens/about.p6.html", "screens/help.p2.html", "screens/help.p3.html", "screens/help.p5.html", "screens/help.p6.html"],
+        "regressionCheck": "Re-read home.p1-p6, rule-editor.p1-p6, settings.p2-p6 after the CSS change: all render the gear/title bar with no bg since none of them has the new .navbar--glass class, confirming no regression on the large-title frames."
+      },
+      {
+        "id": "G2",
+        "summary": "The presenting screen's nav bar rendered un-dimmed above the sheet, and the scrim used a flat, undocumented grey.",
+        "fix": "Root cause: .sheet-scrim had no z-index, so it rendered behind .navbar (z 40) and .status (z 50), which both have explicit z-index. Gave .sheet-scrim z-index 55 and .sheet z-index 56, so the scrim now sits above the entire presenting screen (content, navbar, status) and dims it as one uniform layer. Raised .home-indicator to z-index 58 and .island to z-index 59 so they always render above the scrim/sheet and are never dimmed. Replaced the scrim's literal rgba(0,0,0,.28) with var(--pf-scrim) (rgba(0,0,0,.4)), a single new app-level token added in assets/components.css's :root, so every sheet dims by the same named value. The large-detent top inset (re-sheet 14%, st-sheet 10%, both well below the island's ~48pt bottom edge) was already correct and left unchanged. This is a components.css-only fix; it applies automatically to all 11 sheet frames (rule-editor.p1-p6, settings.p2-p6) with no per-file edits.",
+        "files": ["assets/components.css"]
+      },
+      {
+        "id": "G3",
+        "summary": "home.p4.html consolidated three unrelated degraded states (loading/error/denied) into one annotated frame instead of three real frames.",
+        "fix": "Deleted screens/home.p4.html and wrote screens/home.p4-loading.html (bare system ProgressView spinner, no text, hero hidden), screens/home.p4-error.html (home.error.title + home.error.action, ContentUnavailableView pattern, hero hidden), and screens/home.p4-denied.html (identical content to the old p4.html: home.denied.title/.body/.action). All three keep the same chrome as before. Updated index-a.html's Home group to show three P4 cards instead of one, and updated states.md's home row P4 cell to list all three files.",
+        "files": ["screens/home.p4-loading.html", "screens/home.p4-error.html", "screens/home.p4-denied.html", "index-a.html", "states.md"]
+      },
+      {
+        "id": "G4",
+        "summary": "art/app-icon.svg was pale-on-pale (orb barely separated from its background); onboarding-1/2/3.svg rings and the --pf-separator hairline were under 1.3:1 contrast, nowhere near the 3:1 non-text-UI-component floor.",
+        "fix": "app-icon.svg: background gradient darkened from #EAF1F2→#C9DEE1 to #D5E4E6→#8DBBC0 (medium mist to deeper teal-mist, bottom stop bounded at the existing --pf-orb-edge value, nothing darker). Orb got a feDropShadow (dy 16, blur 20, 38% opacity) plus a thin #2A4B52 edge stroke for crisp separation at 60pt. Concentric rings recolored from sage at 10-16% opacity to ink-2 (#46606A) at 42-50% opacity, thinner strokes (8/7px) to stay quiet while clearing visibility at 180pt. onboarding-1/2/3.svg (light): every faint sage ring (was 8-16% opacity) recolored to ink-2 at 72% opacity — computed via the WCAG contrast formula against the #EAF1F2 canvas, 72% is the minimum that clears 3:1 (3.22:1) while opacity was still raised, not stroke width, to keep them as quiet as possible; stroke width reduced to 3-5px to offset the opacity increase. The dashed neutral-square strokes in onboarding-3.svg were already fully-opaque ink-2 (5.84:1 per APP-DESIGN.md's measured table) — left untouched, not actually faint. onboarding-1/2/3.dark.svg: their accent-colored rings (8CCBB0) were recomputed the same way — raised from 10-18% to 48% opacity (3.19:1 against the #0C1416 dark canvas), since they did need it. assets/components.css: --pf-separator raised from rgba(20,38,43,.14) to rgba(20,38,43,.32) via a components.css-level :root override (components.css loads after tokens.css, same specificity, so it wins by source order) — this is a visibility bump, not a literal 3:1 pass (separators are decorative structure, not the WCAG non-text-component case), applied once so every row/card hairline on the mist canvas inherits it.",
+        "files": ["art/app-icon.svg", "art/onboarding-1.svg", "art/onboarding-2.svg", "art/onboarding-3.svg", "art/onboarding-1.dark.svg", "art/onboarding-2.dark.svg", "art/onboarding-3.dark.svg", "assets/components.css"],
+        "validation": "xmllint --noout passed on all 7 touched SVGs; grep -n '=\"[' and grep -n '<text' both returned no matches across art/*.svg."
+      },
+      {
+        "id": "G5",
+        "summary": "paywall.p6, settings.p6, help.p6, and about.p6 were missing class=\"dark\" on <html>, so the --pf-* dark token block (selector :root[data-theme=\"dark\"], .dark) never applied and the frames rendered with light pf-canvas/pf-accent colours despite body having data-appearance=\"dark\".",
+        "fix": "Added class=\"dark\" to the <html> tag in all four files, matching the convention already used correctly in every other *.p6.html (e.g. home.p6.html, rule-editor.p6.html).",
+        "files": ["screens/paywall.p6.html", "screens/settings.p6.html", "screens/help.p6.html", "screens/about.p6.html"]
+      }
+    ],
+    "unresolvedItems": [
+      "The .navbar--glass bar on pushed screens (onboarding-permission/apps, about, help) still shows blur+rim but no drop shadow; if product wants a visible seam when content scrolls under it, a future run should add an explicit .navbar--scrolled state rather than restoring the shadow to the resting state.",
+      "--pf-separator's new value (.32 alpha) is a visibility bump, not a certified 3:1 pass — flagged in case a stricter a11y audit wants hairlines held to the same bar as the onboarding SVG rings."
+    ]
+  }
+}

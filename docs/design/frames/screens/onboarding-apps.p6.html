@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Onboarding Apps — P6 dark</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  body { margin: 0; }
+  .apps-screen { height: 100%; display: flex; flex-direction: column; padding: 0 0 var(--chrome-home-inset); }
+  .apps-head { padding: calc(var(--chrome-status-h) + var(--chrome-nav-h) + 20px) 28px 0; text-align: center; }
+  .apps-title { font: 700 var(--text-title-1)/var(--leading-title-1) var(--font-display); color: var(--fg); margin: 0 0 8px; text-wrap: balance; }
+  .apps-body { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); margin: 0; }
+  .apps-mid { flex: 1; overflow-y: auto; padding: 24px 16px 0; }
+  .apps-cta { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body data-appearance="dark">
+<div class="device">
+  <div class="screen apps-screen">
+    <div class="navbar navbar--glass">
+      <button class="navbar-item navbar-item--leading" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+    <div class="apps-head">
+      <h1 class="apps-title">Choose 3–5 apps</h1>
+      <p class="apps-body">Pick the apps you open on autopilot.</p>
+    </div>
+
+    <div class="apps-mid">
+      <div class="section" style="margin:0;">
+        <div class="group">
+          <div class="row">
+            <div class="app-tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" stroke-dasharray="2.5 3"/></svg></div>
+            <div class="row-text"><div class="row-title">TikTok</div></div>
+          </div>
+          <div class="row">
+            <div class="app-tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" stroke-dasharray="2.5 3"/></svg></div>
+            <div class="row-text"><div class="row-title">Instagram</div></div>
+          </div>
+          <div class="row">
+            <div class="app-tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" stroke-dasharray="2.5 3"/></svg></div>
+            <div class="row-text"><div class="row-title">YouTube</div></div>
+          </div>
+        </div>
+        <div class="section-footer">3 apps selected</div>
+      </div>
+    </div>
+
+    <div class="apps-cta">
+      <button class="btn btn--large btn--bordered">Choose Apps</button>
+      <button class="btn btn--large btn--prominent">Continue</button>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="island"></div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

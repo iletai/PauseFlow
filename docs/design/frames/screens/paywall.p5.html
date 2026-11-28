@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Paywall — P5 accessibility (AX5)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  body { margin: 0; }
+  .pw-close { position: absolute; top: calc(var(--chrome-status-h) + 8px); left: 16px; z-index: 50; transform: none; }
+  .pw-hero { padding: 8px 24px 0; text-align: center; }
+  .pw-orb-wrap { width: 88px; height: 88px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
+  .pw-title { font: 700 30px/36px var(--font-display); color: var(--fg); margin: 0 0 22px; letter-spacing: -0.01em; }
+  .pw-tiers { padding: 0 16px; }
+  .pw-tier { display: flex; align-items: flex-start; gap: 12px; padding: 16px 14px; border-radius: var(--radius-card);
+    border: 1.5px solid var(--border); margin-bottom: 10px; position: relative; background: var(--surface); cursor: pointer; }
+  .pw-tier[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .pw-radio { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); flex: none; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center; background: var(--surface); }
+  .pw-tier[aria-selected="true"] .pw-radio { border-color: var(--accent); background: var(--accent); }
+  .pw-radio svg { opacity: 0; }
+  .pw-tier[aria-selected="true"] .pw-radio svg { opacity: 1; }
+  .pw-tier-text { flex: 1; min-width: 0; }
+  .pw-tier-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pw-tier-name { font: 600 23px/29px var(--font-body); color: var(--fg); }
+  .pw-tier-sub { font: 400 17px/22px var(--font-body); color: var(--fg-2); margin-top: 4px; }
+  .pw-tier-price { font: 600 23px/29px var(--font-rounded); color: var(--fg); width: 100%; margin-top: 6px; }
+  .pw-footer-links { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 14px; }
+  .pw-footer-links button { font: 400 15px/20px var(--font-body); color: var(--fg-2); background: none; border: none; padding: 6px; cursor: pointer; }
+  .pw-footer-links button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pill { font-size: 13px; padding: 4px 10px; }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device">
+  <div class="screen">
+    <button class="navbar-item pw-close" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="content" style="top: calc(var(--chrome-status-h) + var(--space-6)); padding-bottom: 170px;">
+      <div class="pw-hero">
+        <div class="pw-orb-wrap" aria-hidden="true"><div class="orb orb--static" style="width:88px;height:88px;"></div></div>
+        <h1 class="pw-title">Unlock Unlimited Apps</h1>
+      </div>
+
+      <div class="pw-tiers" role="radiogroup" aria-label="Choose a plan">
+        <div class="pw-tier" role="radio" aria-selected="false" tabindex="0">
+          <div class="pw-radio" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="var(--accent-on)"/></svg></div>
+          <div class="pw-tier-text">
+            <div class="pw-tier-name-row"><span class="pw-tier-name">Weekly</span></div>
+            <div class="pw-tier-sub">3-day free trial</div>
+            <div class="pw-tier-price">$2.99</div>
+          </div>
+        </div>
+        <div class="pw-tier" role="radio" aria-selected="true" tabindex="0">
+          <div class="pw-radio" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="var(--accent-on)"/></svg></div>
+          <div class="pw-tier-text">
+            <div class="pw-tier-name-row"><span class="pw-tier-name">Annual</span><span class="pill">Best Value</span></div>
+            <div class="pw-tier-price">$29.99</div>
+          </div>
+        </div>
+        <div style="height:1px;background:var(--sep);margin:14px 2px 14px;" aria-hidden="true"></div>
+        <div class="pw-tier" role="radio" aria-selected="false" tabindex="0">
+          <div class="pw-radio" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="var(--accent-on)"/></svg></div>
+          <div class="pw-tier-text">
+            <div class="pw-tier-name-row"><span class="pw-tier-name">Lifetime</span></div>
+            <div class="pw-tier-price">$49.99</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-dock" style="position: static; margin: 20px 16px 0;">
+        <button class="btn btn--large btn--prominent" style="height:58px;">Start 3-Day Free Trial</button>
+        <div class="pw-footer-links">
+          <button>Restore Purchases</button>
+          <button>Privacy Policy</button>
+          <button>Terms of Use</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="island"></div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

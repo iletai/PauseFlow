@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "app": "PauseFlow",
+  "platform": "ios",
+  "designer": "expert-designer",
+  "opendesign": {
+    "projectId": "pauseflow-8227",
+    "runId": "1df08866-025b-4aa4-bda8-22af2dcdad68",
+    "runs": [
+      "69c0b30f-1fdc-4117-862b-c5f4fab23351",
+      "f82698ee-6eaf-4aba-b741-5a7552623d89",
+      "8c25a8db-b710-4569-a623-80b81af575e0",
+      "1df08866-025b-4aa4-bda8-22af2dcdad68"
+    ],
+    "agent": "claude",
+    "model": "claude-sonnet-5",
+    "designSystem": "user:ios-native",
+    "skill": "ios-native",
+    "projectPath": "/Users/lequangtrongtai/Library/Application Support/Open Design/namespaces/release-stable/data/projects/pauseflow-8227",
+    "entry": "index-a.html",
+    "note": "Constraint changed by user mid-task: DeepSeek replaced by Claude Sonnet (agent claude, model claude-sonnet-5). Run order: A screens 1-7 (69c0b30f), B paywall/settings/help/about (f82698ee), C fixes+artwork (8c25a8db). B and C ran in parallel. Run D (1df08866) = fixes G1-G4 + dark-class bug; it produced the final accepted frames."
+  },
+  "coverage": {
+    "onboarding-welcome": [
+      "P2",
+      "P3",
+      "P5",
+      "P6"
+    ],
+    "onboarding-permission": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "onboarding-apps": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "home": [
+      "P1",
+      "P2",
+      "P3",
+      "P4-loading",
+      "P4-error",
+      "P4-denied",
+      "P5",
+      "P6"
+    ],
+    "rule-editor": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "pause-session": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "shield": [
+      "P2",
+      "P3",
+      "P6"
+    ],
+    "paywall": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "settings": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "help": [
+      "P2",
+      "P3",
+      "P5",
+      "P6"
+    ],
+    "about": [
+      "P2",
+      "P3",
+      "P5",
+      "P6"
+    ]
+  },
+  "repo": {
+    "designDir": "docs/design",
+    "screensDir": "docs/design/screens",
+    "framesDir": "docs/design/frames",
+    "brandDir": "docs/brand"
+  },
+  "acceptance": "docs/design/acceptance.json (accepted-with-leftovers)",
+  "unresolved": [
+    "G5 placeholder labels (draft accepted)",
+    "G7 AX5 under-scaling, red denied tile",
+    "G2b presenting label clipped",
+    "open-questions item 8 (vi) -> engineer",
+    "item 9 unverified -> engineer",
+    "~20 of 58 PNGs not individually inspected"
+  ],
+  "postRunEdits": [
+    "frames/screens/rule-editor.*.html, settings.*.html: status bar + island markup copied from home.p2 (missing in the OpenDesign output); .st-sheet top 62px with rounded top corners in settings.p3/p5. Made on the exported copies only, NOT in the OpenDesign project."
+  ]
+}

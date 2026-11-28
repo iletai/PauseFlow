@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — System Shield — P3 dense/edge (Strict variant, 390)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  /*
+    Strict Mode variant: secondaryButton = nil (no "Pause First" skip). Subtitle
+    unchanged. Same ManagedSettings ShieldConfiguration API limits as P2 — see
+    that file's comment. Rendered at the 390pt notch width for the edge pass;
+    layout does not change by width since only 5 fixed-size elements exist.
+  */
+  body { margin: 0; }
+  .shield-bg { position: absolute; inset: 0; background: var(--pf-canvas); }
+  .shield-blur { position: absolute; inset: 0; backdrop-filter: blur(28px) saturate(140%); background: rgba(234,241,242,0.55); }
+  .shield-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 28px; gap: 16px; }
+  .shield-icon { width: 108px; height: 108px; display: flex; align-items: center; justify-content: center; }
+  .shield-title { font: 700 26px/32px var(--font-display); color: var(--fg); text-align: center; margin: 0; }
+  .shield-subtitle { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); text-align: center; margin: 0; max-width: 280px; }
+  .shield-buttons { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device device--small">
+  <div class="screen" style="background:none;">
+    <div class="shield-bg"></div>
+    <div class="shield-blur"></div>
+    <div class="shield-content">
+      <div class="shield-icon" aria-hidden="true"><div class="orb orb--static" style="width:108px;height:108px;"></div></div>
+      <h1 class="shield-title">Take a breath.</h1>
+      <p class="shield-subtitle">Why are you opening this right now?</p>
+      <div class="shield-buttons">
+        <button class="btn btn--large btn--prominent">Close</button>
+      </div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "app": "PauseFlow",
+  "status": "accepted-with-leftovers",
+  "reviewer": "expert-designer",
+  "date": "2026-11-28",
+  "opendesign": {
+    "projectId": "pauseflow-8227",
+    "runs": [
+      "69c0b30f-1fdc-4117-862b-c5f4fab23351",
+      "f82698ee-6eaf-4aba-b741-5a7552623d89",
+      "8c25a8db-b710-4569-a623-80b81af575e0",
+      "1df08866-025b-4aa4-bda8-22af2dcdad68"
+    ],
+    "agent": "claude",
+    "model": "claude-sonnet-5"
+  },
+  "gates": {
+    "chrome": {
+      "result": "pass",
+      "evidence": "pixel-measured on the exported 3x PNGs: island 126.0 x 37.3 at y=11.0 on every light island frame (39 frames); notch 390x844 frames show 0 black pixels in the island zone (no cutout). Dark sheet frames rule-editor.p6 and settings.p6 verified visually only."
+    },
+    "geometry": {
+      "result": "pass-with-leftovers",
+      "evidence": "no overlap/overflow found on the ~42 frames viewed; leftovers G2 (settings sheet partly covers the presenting 'PauseFlow' label), G7 (AX5 frames scale less than real AX5)."
+    },
+    "tokens": {
+      "result": "pass",
+      "evidence": "raw hex outside style blocks = 0 in all 58 frames; spec text hits (Surface 1, pt/px, ellipsis) = 0 in all 58 frames"
+    },
+    "contrast": {
+      "result": "pass",
+      "evidence": "palette pairs computed: ink/canvas 13.68 L / 15.88 D; ink-2/canvas 5.84 L / 8.77 D; accent/canvas 5.46 L / 10.01 D; on-accent/accent 6.24 L / 10.01 D; danger/surface 6.28 L / 7.20 D. Not re-measured per rendered frame."
+    },
+    "content": {
+      "result": "pass",
+      "evidence": "all visible strings in strings.md (incl. 3 onboarding.apps.error.* and 2 genericLabel.* agent-added); user accepted draft copy items 1-7 on 2026-11-28; sample data strings (app-name permutations, '5 apps selected') documented as sample data"
+    },
+    "states": {
+      "result": "pass",
+      "evidence": "states.md Frame column resolved; home P4 split into 3 frames; every n/a has a written reason"
+    },
+    "darkMode": {
+      "result": "pass",
+      "evidence": "all *.p6.html carry class=\"dark\" on <html> (checked 0 missing after fix)"
+    }
+  },
+  "rubric": {
+    "max": 24,
+    "threshold": 20,
+    "zeroRule": "no 0 in hierarchy, native patterns, content, states",
+    "screens": {
+      "onboarding-welcome": 22,
+      "onboarding-permission": 21,
+      "onboarding-apps": 21,
+      "home": 22,
+      "rule-editor": 21,
+      "pause-session": 22,
+      "shield": 22,
+      "paywall": 22,
+      "settings": 21,
+      "help": 22,
+      "about": 22
+    },
+    "basis": "My scores on the frames listed in framesInspected, extrapolated to sibling perspectives of the same screen; OpenDesign's own scores are in qa/self-check-*.json and are not used as evidence."
+  },
+  "framesInspected": [
+    "home.p1-p6 (p1,p2,p3,p4-x3,p6 direct)",
+    "onboarding-welcome.p2",
+    "onboarding-permission.p4",
+    "onboarding-apps.p1/p5",
+    "pause-session.p2/p5",
+    "shield.p2/p3/p6",
+    "rule-editor.p2/p3/p6",
+    "settings.p2/p3/p5/p6",
+    "paywall.p2/p4-failed/p5/p6",
+    "help.p2/p6",
+    "about.p2/p5/p6",
+    "app icon at 512/180/60"
+  ],
+  "framesNotInspectedIndividually": "about 20 of 58 (mostly P3/P5 variants of onboarding, rule-editor.p1/p4/p5, help.p3/p5, about.p3, settings.p4, paywall.p3/p4-loading/p4-unavailable); covered by shared CSS, measured chrome and lint only",
+  "fixesVerified": {
+    "G1": "home nav band removed, gear floats over canvas (home.p2 checked)",
+    "G2": "presenting screen dimmed under one scrim; status bar + island were missing from all 11 rule-editor/settings frames (found in this QA, inserted into the exported copies and settings large detent moved below the status bar); presenting-screen label is still partly covered by the sheet",
+    "G3": "home.p4-loading / p4-error / p4-denied exist and render",
+    "G4": "app icon darker mist gradient + crisper orb, rings visible at 180 pt, orb readable at 60 pt; onboarding art strokes raised (not re-inspected)",
+    "darkClass": "fixed in the OpenDesign project (run D) and re-verified in the export"
+  },
+  "postRunEdits": [
+    "frames/screens/rule-editor.*.html, settings.*.html: status bar + island markup copied from home.p2 (missing in the OpenDesign output); .st-sheet top 62px with rounded top corners in settings.p3/p5. Made on the exported copies only, NOT in the OpenDesign project."
+  ],
+  "leftovers": {
+    "G5": "2 generic placeholder app labels ('Social Media App', 'Video Sharing App') used for 5-app density; draft accepted with copy items",
+    "G6": "Shield cannot show intention prompt/countdown: accepted platform decision",
+    "G7": "AX5 frames under-scale; denied state uses a red shield/hourglass tile (danger hue); onboarding art not re-inspected",
+    "G2b": "presenting nav label clipped by sheet top in settings.p2/p4/p6",
+    "unverified": [
+      "Shield -> app route (notification)",
+      "DeviceActivity minimum interval for 2-5 min break",
+      "Lifetime as separate ProductView next to SubscriptionStoreView layout on device"
+    ]
+  },
+  "frames": [
+    {
+      "frame": "about.p2",
+      "png": "screens/about.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "about.p3",
+      "png": "screens/about.p3.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "about.p5",
+      "png": "screens/about.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "about.p6",
+      "png": "screens/about.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "help.p2",
+      "png": "screens/help.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "help.p3",
+      "png": "screens/help.p3.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "help.p5",
+      "png": "screens/help.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "help.p6",
+      "png": "screens/help.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "home.p1",
+      "png": "screens/home.p1.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p2",
+      "png": "screens/home.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p3",
+      "png": "screens/home.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "notch 390x844: black px in island zone = 0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p4-denied",
+      "png": "screens/home.p4-denied.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p4-error",
+      "png": "screens/home.p4-error.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p4-loading",
+      "png": "screens/home.p4-loading.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p5",
+      "png": "screens/home.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "home.p6",
+      "png": "screens/home.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "onboarding-apps.p1",
+      "png": "screens/onboarding-apps.p1.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-apps.p2",
+      "png": "screens/onboarding-apps.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-apps.p3",
+      "png": "screens/onboarding-apps.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "notch 390x844: black px in island zone = 0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-apps.p4",
+      "png": "screens/onboarding-apps.p4.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-apps.p5",
+      "png": "screens/onboarding-apps.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-apps.p6",
+      "png": "screens/onboarding-apps.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "onboarding-permission.p1",
+      "png": "screens/onboarding-permission.p1.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-permission.p2",
+      "png": "screens/onboarding-permission.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-permission.p3",
+      "png": "screens/onboarding-permission.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "notch 390x844: black px in island zone = 0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-permission.p4",
+      "png": "screens/onboarding-permission.p4.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-permission.p5",
+      "png": "screens/onboarding-permission.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-permission.p6",
+      "png": "screens/onboarding-permission.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "onboarding-welcome.p2",
+      "png": "screens/onboarding-welcome.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-welcome.p3",
+      "png": "screens/onboarding-welcome.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "notch 390x844: black px in island zone = 0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-welcome.p5",
+      "png": "screens/onboarding-welcome.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "onboarding-welcome.p6",
+      "png": "screens/onboarding-welcome.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "pause-session.p2",
+      "png": "screens/pause-session.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "pause-session.p3",
+      "png": "screens/pause-session.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "notch 390x844: black px in island zone = 0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "pause-session.p4",
+      "png": "screens/pause-session.p4.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "pause-session.p5",
+      "png": "screens/pause-session.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "pause-session.p6",
+      "png": "screens/pause-session.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "paywall.p2",
+      "png": "screens/paywall.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "paywall.p3",
+      "png": "screens/paywall.p3.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "paywall.p4-failed",
+      "png": "screens/paywall.p4-failed.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "paywall.p4-loading",
+      "png": "screens/paywall.p4-loading.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "paywall.p4-unavailable",
+      "png": "screens/paywall.p4-unavailable.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "paywall.p5",
+      "png": "screens/paywall.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "paywall.p6",
+      "png": "screens/paywall.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "rule-editor.p1",
+      "png": "screens/rule-editor.p1.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "rule-editor.p2",
+      "png": "screens/rule-editor.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "rule-editor.p3",
+      "png": "screens/rule-editor.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "notch 390x844: black px in island zone = 0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "rule-editor.p4",
+      "png": "screens/rule-editor.p4.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "rule-editor.p5",
+      "png": "screens/rule-editor.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "rule-editor.p6",
+      "png": "screens/rule-editor.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island visible on PNG (dark scrim bg defeats threshold measure): visual only",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "settings.p2",
+      "png": "screens/settings.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "settings.p3",
+      "png": "screens/settings.p3.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "settings.p4",
+      "png": "screens/settings.p4.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "settings.p5",
+      "png": "screens/settings.p5.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island 126.0x37.3 at y=11.0",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "settings.p6",
+      "png": "screens/settings.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "island visible on PNG (dark scrim bg defeats threshold measure): visual only",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    },
+    {
+      "frame": "shield.p2",
+      "png": "screens/shield.p2.png",
+      "pixelSize": "1206x2622",
+      "chrome": "shield: system surface, status drawn by shared block",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "shield.p3",
+      "png": "screens/shield.p3.png",
+      "pixelSize": "1170x2532",
+      "chrome": "shield: system surface, status drawn by shared block",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": false
+    },
+    {
+      "frame": "shield.p6",
+      "png": "screens/shield.p6.png",
+      "pixelSize": "1206x2622",
+      "chrome": "shield: system surface, status drawn by shared block",
+      "specTextHits": [],
+      "rawHexOutsideStyle": 0,
+      "htmlDarkClass": true
+    }
+  ]
+}

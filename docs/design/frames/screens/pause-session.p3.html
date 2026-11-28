@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Pause Session — P3 dense/edge (390, 15s variant)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  body { margin: 0; }
+  .ps-screen { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 0 24px; }
+  .ps-close { position: absolute; top: calc(var(--chrome-status-h-notch) + 10px); left: 16px; z-index: 40; }
+  .ps-orb-wrap { width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; position: relative; margin-top: 100px; }
+  .ps-countdown { position: absolute; font: 300 80px/1 var(--font-rounded); color: var(--pf-ink); }
+  .ps-title { font: 700 28px/34px var(--font-display); color: var(--fg); text-align: center; margin: 16px 0 6px; text-wrap: balance; }
+  .ps-subtitle { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); text-align: center; margin: 0 0 16px; max-width: 290px; }
+  .ps-reasons { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+  .ps-reason { height: 48px; border-radius: var(--radius-pill); background: var(--surface); display: flex; align-items: center; padding: 0 18px; font: 400 var(--text-callout)/1 var(--font-body); color: var(--fg); box-shadow: var(--elev-ring); }
+  .ps-foot { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; max-width: 320px; padding-bottom: var(--chrome-home-inset); }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device device--small">
+  <div class="screen ps-screen">
+    <button class="navbar-item ps-close" aria-label="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="ps-orb-wrap" aria-hidden="true">
+      <div class="orb orb--breathe" style="width:220px;height:220px;"></div>
+      <span class="ps-countdown">15</span>
+    </div>
+    <h1 class="ps-title">Take a breath.</h1>
+    <p class="ps-subtitle">Why are you opening this right now?</p>
+
+    <div class="ps-reasons">
+      <div class="ps-reason" role="radio" aria-checked="false" tabindex="0">Reply to a message</div>
+      <div class="ps-reason" role="radio" aria-checked="false" tabindex="0">Look something up</div>
+      <div class="ps-reason" role="radio" aria-checked="false" tabindex="0">Just bored</div>
+    </div>
+
+    <div class="ps-foot">
+      <button class="btn btn--large btn--prominent" disabled>Continue</button>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>
