@@ -9,3 +9,6 @@ SUPPORT_EMAIL = iletai@hotmail.com
 
 // Local secrets (gitignored); CI writes this file from repo secrets. See Secrets.xcconfig.example.
 #include? "Secrets.xcconfig"
+
+// Shared by the app and its Screen Time extensions; one group per environment.
+APP_GROUP_ID = group.$(APP_BUNDLE_IDENTIFIER)
