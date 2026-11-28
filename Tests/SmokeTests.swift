@@ -2,14 +2,16 @@ import Testing
 @testable import PauseFlow
 
 struct SmokeTests {
-    @Test func appLaunchesContentView() {
-        _ = ContentView()
+    @Test func appBuildsHome() {
+        _ = HomeView()
     }
 
     @Test func baselineScreensBuild() {
         _ = SettingsView()
         _ = HelpView()
         _ = AboutView()
+        _ = PaywallView()
+        _ = OnboardingView {}
     }
 
     @Test func legalAndSupportLinksAreConfigured() {
