@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Pause Session — P5 accessibility (AX5 + Reduce Motion)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  /* VoiceOver order: Close -> orb (decorative, hidden) -> countdown value (announced via
+     a polite live region on each tick, not every second) -> heading "Take a breath." ->
+     subtitle -> 3 reason radio rows -> Continue.
+     Reduce Motion: orb is static at scale 0.93, no breathing loop; countdown number still
+     updates (numeric swap without slide) — see motion.md. */
+  body { margin: 0; }
+  .ps-screen { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 0 24px; overflow-y: auto; }
+  .ps-close { position: absolute; top: calc(var(--chrome-status-h) + 10px); left: 16px; z-index: 40; }
+  .ps-orb-wrap { width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; position: relative; margin-top: 100px; flex: none; }
+  .ps-countdown { position: absolute; font: 300 72px/1 var(--font-rounded); color: var(--pf-ink); }
+  .ps-title { font: 700 32px/38px var(--font-display); color: var(--fg); text-align: center; margin: 18px 0 8px; text-wrap: balance; }
+  .ps-subtitle { font: 400 22px/28px var(--font-body); color: var(--fg-2); text-align: center; margin: 0 0 18px; max-width: 320px; }
+  .ps-reasons { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; }
+  .ps-reason { min-height: 56px; border-radius: var(--radius-pill); background: var(--surface); display: flex; align-items: center; padding: 10px 20px; font: 400 19px/24px var(--font-body); color: var(--fg); box-shadow: var(--elev-ring); }
+  .ps-foot { width: 100%; max-width: 340px; padding: 20px 0 var(--chrome-home-inset); }
+  .ps-foot .btn--large { height: 58px; font-size: 20px; }
+</style>
+</head>
+<body data-appearance="light" class="increase-contrast">
+<div class="device">
+  <div class="screen ps-screen">
+    <button class="navbar-item ps-close" aria-label="Close" style="width:52px;height:52px;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="ps-orb-wrap" aria-hidden="true">
+      <div class="orb orb--static" style="width:180px;height:180px;"></div>
+      <span class="ps-countdown">10</span>
+    </div>
+    <h1 class="ps-title">Take a breath.</h1>
+    <p class="ps-subtitle">Why are you opening this right now?</p>
+
+    <div class="ps-reasons">
+      <div class="ps-reason" role="radio" aria-checked="false" tabindex="0">Reply to a message</div>
+      <div class="ps-reason" role="radio" aria-checked="false" tabindex="0">Look something up</div>
+      <div class="ps-reason" role="radio" aria-checked="false" tabindex="0">Just bored</div>
+    </div>
+
+    <div class="ps-foot">
+      <button class="btn btn--large btn--prominent" disabled>Continue</button>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="island"></div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

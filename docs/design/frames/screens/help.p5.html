@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Help — P5 accessibility (AX5)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  body { margin: 0; }
+  .faq-row { flex-direction: column; align-items: stretch; padding: 0; min-height: 0; }
+  .faq-q { display: flex; align-items: flex-start; gap: 12px; min-height: 72px; padding: 14px 16px; cursor: pointer; }
+  .faq-q-text { flex: 1; font: 400 23px/29px var(--font-body); color: var(--fg); }
+  .faq-caret { color: var(--fg-2); flex: none; margin-top: 6px; transform: rotate(180deg); }
+  .faq-a { padding: 0 16px 18px; font: 400 19px/25px var(--font-body); color: var(--fg-2); }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device">
+  <div class="screen">
+    <div class="navbar navbar--glass" style="height:52px;">
+      <button class="navbar-item navbar-item--leading" aria-label="Back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <span class="navbar-title" style="font-size:23px;">Help</span>
+    </div>
+    <div class="content" style="top: calc(var(--chrome-status-h) + 52px);">
+      <div style="height:8px;"></div>
+      <div class="section ax5">
+        <div class="section-header">Frequently Asked Questions</div>
+        <div class="group">
+          <div class="row faq-row" data-open="true">
+            <div class="faq-q"><span class="faq-q-text">How do I get started?</span>
+              <svg class="faq-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="faq-a">Open the main screen and follow the prompts. You can revisit this guide in Settings.</div>
+          </div>
+          <div class="row faq-row" data-open="true">
+            <div class="faq-q"><span class="faq-q-text">Where is my data stored?</span>
+              <svg class="faq-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="faq-a">Data is stored on your device. See the privacy policy for details.</div>
+          </div>
+          <div class="row faq-row" data-open="true">
+            <div class="faq-q"><span class="faq-q-text">How do I change the appearance?</span>
+              <svg class="faq-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="faq-a">Open Settings and choose Appearance.</div>
+          </div>
+          <div class="row faq-row" data-open="true">
+            <div class="faq-q"><span class="faq-q-text">How do I request a refund?</span>
+              <svg class="faq-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="faq-a">App Store purchases are handled by Apple. Use the Request a Refund link below.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section ax5">
+        <div class="section-header">Contact</div>
+        <div class="group">
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Email Support</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Support Website</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Request a Refund</div></div></div>
+        </div>
+      </div>
+
+      <div class="section ax5">
+        <div class="section-header">Legal</div>
+        <div class="group">
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Privacy Policy</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Terms of Use</div></div></div>
+        </div>
+      </div>
+      <div style="height:24px;"></div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="island"></div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

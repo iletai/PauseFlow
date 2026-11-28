@@ -1,0 +1,33 @@
+{
+  "batch": "B",
+  "project": "pauseflow",
+  "rubricMax": 24,
+  "gate": "accept at >=20/24 with no 0 in hierarchy, native patterns, content, or states",
+  "frames": [
+    { "id": "paywall.p2", "file": "screens/paywall.p2.html", "score": 21, "gate": "pass", "notes": "Close X is a floating glass circle, not a drawn bar (APP-DESIGN.md §9 compliant). Annual pre-selected with Best Value pill; Lifetime visually separated below a hairline as a distinct ProductView row, per the SubscriptionStoreView platform limit noted in-file." },
+    { "id": "paywall.p3", "file": "screens/paywall.p3.html", "score": 20, "gate": "pass", "notes": "Edge case covered with real content only: Lifetime selected swaps the CTA to 'Get Lifetime Access' while every tier's full-length label/badge/trial text stays visible at 402x874. No localized/longer string exists in strings.md to substitute for a true wrap test — documented in-file rather than invented." },
+    { "id": "paywall.p4-loading", "file": "screens/paywall.p4-loading.html", "score": 20, "gate": "pass", "notes": "paywall.loading is system ProgressView-only per strings.md; skeleton tier shapes prevent layout jump on resolve, CTA disabled." },
+    { "id": "paywall.p4-failed", "file": "screens/paywall.p4-failed.html", "score": 21, "gate": "pass", "notes": "ContentUnavailableView pattern: symbol + paywall.error.title + Try Again, footer links still reachable." },
+    { "id": "paywall.p4-unavailable", "file": "screens/paywall.p4-unavailable.html", "score": 20, "gate": "pass", "notes": "paywall.unavailable banner replaces the tier list and CTA entirely; Restore/Privacy/Terms links remain since they are not purchase-gated." },
+    { "id": "paywall.p5", "file": "screens/paywall.p5.html", "score": 20, "gate": "pass", "notes": "AX5: tier price drops to its own line below the name, radio/tap target grows, CTA grows to 58pt; VO order is close -> orb/title -> tier radiogroup -> CTA -> footer links." },
+    { "id": "paywall.p6", "file": "screens/paywall.p6.html", "score": 21, "gate": "pass", "notes": "Dark roles only; orb and accent-soft selection state both legible on the dark surface." },
+    { "id": "settings.p2", "file": "screens/settings.p2.html", "score": 21, "gate": "pass", "notes": "Sheet bar carries Done + centered title only (no Cancel — nothing here needs discarding); every section matches strings.md verbatim." },
+    { "id": "settings.p3", "file": "screens/settings.p3.html", "score": 20, "gate": "pass", "notes": "Large detent (top:0) shows every section incl. Manage Subscription without scrolling, at 402x874; Dark selected in the Appearance segmented control to differ meaningfully from P2's System default." },
+    { "id": "settings.p4", "file": "screens/settings.p4.html", "score": 20, "gate": "pass", "notes": "Purchases-unavailable banner sits above the Purchases group; its three rows are visually disabled (muted label + chevron) rather than removed, since the rows still exist, just non-functional." },
+    { "id": "settings.p5", "file": "screens/settings.p5.html", "score": 20, "gate": "pass", "notes": "AX5: segmented control grows full-width under its row label instead of trailing-inline, avoiding a cramped 3-way control at large type; sheet bar grows to 52pt." },
+    { "id": "settings.p6", "file": "screens/settings.p6.html", "score": 21, "gate": "pass", "notes": "Dark roles only." },
+    { "id": "help.p2", "file": "screens/help.p2.html", "score": 21, "gate": "pass", "notes": "Back chevron sits inside a navbar that also carries the 'Help' title, so the bar is not empty per APP-DESIGN.md §9. All 4 FAQ rows collapsed, Contact + Legal sections verbatim from strings.md." },
+    { "id": "help.p3", "file": "screens/help.p3.html", "score": 20, "gate": "pass", "notes": "All 4 FAQ answers expanded at once at 402x874: no clipping, no orphaned last-line words, caret rotated to the open state." },
+    { "id": "help.p5", "file": "screens/help.p5.html", "score": 20, "gate": "pass", "notes": "AX5: FAQ rows grow to 72pt+ with the caret top-aligned instead of centered; nav bar grows to 52pt; VO order is back -> each Q/A pair in order -> Contact rows -> Legal rows." },
+    { "id": "help.p6", "file": "screens/help.p6.html", "score": 21, "gate": "pass", "notes": "Dark roles only; one FAQ row left open to show both disclosure states coexisting." },
+    { "id": "about.p2", "file": "screens/about.p2.html", "score": 21, "gate": "pass", "notes": "Breath Orb used as the app mark per APP-DESIGN.md §1.4 ('Appears at ... app icon'); Version/Legal/Acknowledgments verbatim, footer string under the Acknowledgments group." },
+    { "id": "about.p3", "file": "screens/about.p3.html", "score": 20, "gate": "pass", "notes": "Acknowledgments row expanded inline to its full real footer string at 402x874 to prove no clipping/orphan — strings.md has no longer acknowledgments text to substitute for a true length-stress edge case." },
+    { "id": "about.p5", "file": "screens/about.p5.html", "score": 20, "gate": "pass", "notes": "AX5: app name and footer text scale up, nav bar grows to 52pt; VO order is back -> app mark/name -> Version -> Legal rows -> Acknowledgments + footer." },
+    { "id": "about.p6", "file": "screens/about.p6.html", "score": 21, "gate": "pass", "notes": "Dark roles only." }
+  ],
+  "unresolvedItems": [
+    "Paywall P4 draws all three reachable degraded sub-states (loading/failed/unavailable) as three separate frames rather than one, since they are visually distinct enough that consolidating them into one frame (as home.p4 did in Batch A) would hide real layout differences — engineer should confirm this reading is the intended one before implementation.",
+    "settings.p3's 'dense/edge' content is identical to P2's; the only meaningful difference is detent + Appearance selection, since Settings has no real long-string or high-volume content to stress at this scope — flagged in case product wants a denser edge case added later (e.g. a long Manage Subscription status string).",
+    "about.p3 and help.p3 reuse the exact same copy as P2 (there is no longer string in strings.md to substitute), so the 'edge' is demonstrated by expanding already-collapsed content rather than by a longer string — flagged for the same reason as above."
+  ]
+}

@@ -1,0 +1,277 @@
+/* PauseFlow shared components — var(--token) only, no raw hex.
+   Chrome blocks below are copied verbatim from the ios-native metrics table
+   and reused unchanged by every screen file. Never retype them. */
+
+/* App-level overrides on top of the bound tokens.css (same :root, loaded
+   after it, so these win by source order). --pf-separator was too faint
+   to read as a hairline on the mist canvas; --pf-scrim is the one modal-dim
+   value every sheet-scrim uses, so dimming stays visually consistent. */
+:root {
+  --pf-separator: rgba(20, 38, 43, .32);
+  --pf-scrim: rgba(0, 0, 0, .4);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-body);
+  background: var(--pf-mist-fill);
+  -webkit-font-smoothing: antialiased;
+}
+[data-appearance="dark"] body { background: var(--pf-canvas); }
+
+.stage { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; align-items: flex-start; }
+.frame-cell { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.frame-caption { font: 600 13px/1.3 var(--font-body); color: var(--pf-ink-2); text-align: center; max-width: 440px; }
+.frame-caption b { color: var(--pf-accent); }
+
+/* ── Device shell ─────────────────────────────────────────────────────── */
+.device {
+  position: relative;
+  width: var(--device-w);
+  height: var(--device-h);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: var(--device-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.22);
+  font-family: var(--font-body);
+}
+.device--small { width: var(--device-w-small); height: var(--device-h-small); }
+.device--max { width: var(--device-w-max); height: var(--device-h-max); }
+
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+}
+
+/* ── Status bar (402pt canvas, measured) — copy verbatim ────────────── */
+.status {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: var(--chrome-status-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--chrome-trailing) 0 var(--chrome-time-x);
+  z-index: 50; pointer-events: none;
+}
+.status-time { font: 600 17px/1 var(--font-body); letter-spacing: -0.4px; color: var(--fg); }
+.status-icons { display: flex; align-items: center; gap: var(--chrome-icon-gap); color: var(--fg); }
+.status-icons svg { display: block; }
+
+/* 390pt notch variant */
+.device--small .status {
+  height: var(--chrome-status-h-notch);
+  padding: 0 var(--chrome-trailing-notch) 0 var(--chrome-time-x-notch);
+}
+
+/* Dynamic Island — empty, decorative only, never app content */
+.island {
+  position: absolute; top: var(--chrome-island-y); left: 50%;
+  transform: translateX(-50%);
+  width: var(--chrome-island-w); height: var(--chrome-island-h);
+  background: #000; border-radius: 18.67px; z-index: 59; pointer-events: none;
+}
+.device--small .island { display: none; }
+
+/* Home indicator — raised above the sheet/scrim layer (z-index 56) so it is
+   never covered or dimmed by a presented sheet. */
+.home-indicator {
+  position: absolute; left: 50%; bottom: var(--chrome-home-bottom);
+  transform: translateX(-50%);
+  width: var(--chrome-home-w); height: var(--chrome-home-h);
+  background: var(--fg); border-radius: 2.5px; opacity: .9;
+  z-index: 58; pointer-events: none;
+}
+
+/* ── Navigation bar ───────────────────────────────────────────────────
+   Default is transparent: at the top of a large-title screen iOS shows no
+   bar fill at all, just the floating glass item (back/trailing button).
+   Add .navbar--glass only on a pushed screen whose bar carries real
+   content (a back chevron, an inline title) or on an explicitly scrolled
+   state — never as the default resting look of a large-title screen. */
+.navbar {
+  position: absolute; left: 0; right: 0;
+  top: var(--chrome-status-h);
+  height: var(--chrome-nav-h);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 40;
+}
+.device--small .navbar { top: var(--chrome-status-h-notch); }
+.navbar--glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-rim);
+}
+.navbar-title { font: 600 var(--text-headline)/var(--leading-headline) var(--font-body); color: var(--fg); }
+.navbar-item {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--glass-strong); box-shadow: var(--glass-rim);
+  color: var(--fg); border: none; padding: 0; cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+}
+.navbar-item:active { transform: translateY(-50%) scale(0.92); }
+.navbar-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.navbar-item--leading { left: 16px; }
+.navbar-item--trailing { right: 16px; }
+.navbar-item--text { width: auto; height: 44px; border-radius: var(--radius-pill); padding: 0 16px;
+  font: 600 var(--text-body)/1 var(--font-body); }
+
+.large-title {
+  font: 700 var(--text-large-title)/var(--leading-large-title) var(--font-display);
+  letter-spacing: var(--tracking-large-title);
+  color: var(--fg); margin: 0; padding: 8px 16px 4px;
+}
+
+.content { position: absolute; left: 0; right: 0; overflow-y: auto;
+  top: calc(var(--chrome-status-h) + var(--chrome-nav-h));
+  bottom: 0; }
+.device--small .content { top: calc(var(--chrome-status-h-notch) + var(--chrome-nav-h)); }
+.content--notitle { top: calc(var(--chrome-status-h) + var(--chrome-nav-h)); }
+
+/* ── Inset grouped list ───────────────────────────────────────────── */
+.section { margin: 0 16px var(--space-6); }
+.section-header {
+  font: 600 var(--text-headline)/var(--leading-headline) var(--font-body);
+  color: var(--fg-2); padding: 0 16px 10px;
+}
+.section-footer {
+  font: 400 var(--text-footnote)/var(--leading-footnote) var(--font-body);
+  color: var(--fg-2); padding: 8px 16px 0;
+}
+.group {
+  background: var(--surface); border-radius: var(--radius-card); overflow: hidden;
+}
+.row {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 52px; padding: 10px 16px;
+  border-bottom: 0.5px solid var(--sep);
+  position: relative;
+}
+.row:last-child { border-bottom: none; }
+.row-icon {
+  width: 29px; height: 29px; border-radius: 7px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pf-mist-fill); color: var(--pf-accent, var(--accent));
+}
+.row-text { flex: 1; min-width: 0; }
+.row-title { font: 400 var(--text-body)/var(--leading-body) var(--font-body); color: var(--fg); }
+.row-sub { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); margin-top: 1px; }
+.row-value { font: 400 var(--text-body)/var(--leading-body) var(--font-body); color: var(--fg-2); flex: none; }
+.row-chevron { color: var(--chevron); flex: none; }
+.row-tap { cursor: pointer; }
+.row-tap:active { background: var(--fill-3); }
+.row-tap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn { font: 600 var(--text-body)/1 var(--font-body); border: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform var(--motion-fast) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: 0.3; cursor: default; }
+.btn--large { height: 50px; width: 100%; border-radius: var(--radius-pill); }
+.btn--regular { height: 34px; padding: 0 20px; border-radius: var(--radius-pill); }
+.btn--small { height: 28px; padding: 0 14px; border-radius: var(--radius-pill); font-size: var(--text-subheadline); }
+.btn--prominent { background: var(--accent); color: var(--accent-on); }
+.btn--bordered { background: var(--fill-3); color: var(--accent); }
+.btn--plain { background: transparent; color: var(--accent); }
+.btn--danger-plain { background: transparent; color: var(--danger); }
+
+.cta-dock {
+  position: absolute; left: 16px; right: 16px; bottom: var(--chrome-home-inset);
+  z-index: 30;
+}
+
+/* ── Toggle ───────────────────────────────────────────────────────── */
+.toggle { width: 51px; height: 31px; border-radius: 16px; background: var(--fill-1);
+  position: relative; flex: none; border: none; cursor: pointer; padding: 0;
+  transition: background var(--motion-base) var(--ease-standard); }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform var(--motion-base) var(--ease-standard); }
+.toggle[aria-checked="true"] { background: var(--accent); }
+.toggle[aria-checked="true"]::after { transform: translateX(20px); }
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Segmented control ───────────────────────────────────────────── */
+.segmented { display: flex; background: var(--fill-3); border-radius: var(--radius-pill);
+  padding: 2px; height: 32px; }
+.segmented button { flex: 1; border: none; background: transparent; border-radius: var(--radius-pill);
+  font: 500 var(--text-subheadline)/1 var(--font-body); color: var(--fg); cursor: pointer; }
+.segmented button[aria-selected="true"] { background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+.segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ── Sheet ────────────────────────────────────────────────────────────
+   Scrim sits above the presenting screen's content, navbar (z 40) and
+   status (z 50) so the whole presenting screen dims as one uniform layer,
+   nav bar included. Island and home indicator (z 59/58) stay above the
+   scrim so they are never dimmed. */
+.sheet-scrim { position: absolute; inset: 0; background: var(--pf-scrim); z-index: 55; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg);
+  border-radius: 20px 20px 0 0; display: flex; flex-direction: column; overflow: hidden;
+  z-index: 56; }
+.sheet-grabber { width: 36px; height: 5px; border-radius: 2.5px; background: var(--muted);
+  margin: 8px auto 0; flex: none; }
+.sheet-bar { height: 44px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; flex: none; }
+.sheet-title { font: 600 var(--text-headline)/1 var(--font-body); color: var(--fg); }
+.sheet-action { font: 600 var(--text-body)/1 var(--font-body); background: none; border: none;
+  color: var(--accent); padding: 8px; cursor: pointer; }
+.sheet-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet-action--muted { color: var(--fg-2); }
+.sheet-body { flex: 1; overflow-y: auto; padding: 8px 0 24px; }
+
+/* ── Breath Orb (signature element) ─────────────────────────────── */
+.orb {
+  border-radius: 50%; flex: none; position: relative;
+  background: radial-gradient(circle at 38% 32%, var(--pf-orb-core) 0%, var(--pf-orb-edge) 72%, var(--pf-orb-edge) 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.03) inset, 0 20px 48px -12px rgba(20,38,43,.28);
+}
+[data-appearance="dark"] .orb { box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset, 0 20px 48px -12px rgba(0,0,0,.6); }
+.orb--breathe { animation: pf-breathe 10s var(--ease-standard) infinite; }
+.orb--static { transform: scale(0.93); }
+@media (prefers-reduced-motion: reduce) { .orb--breathe { animation: none; transform: scale(0.93); } }
+@keyframes pf-breathe {
+  0% { transform: scale(0.86); }
+  40% { transform: scale(1.00); }
+  100% { transform: scale(0.86); }
+}
+
+/* ── Content-unavailable (empty / error) ────────────────────────── */
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 48px 32px; gap: 14px; }
+.empty-icon { color: var(--fg-2); opacity: .75; }
+.empty-title { font: 700 var(--text-title-2)/var(--leading-title-2) var(--font-body); color: var(--fg); }
+.empty-body { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); max-width: 280px; }
+
+/* ── Skeleton ─────────────────────────────────────────────────────── */
+.skel { background: linear-gradient(90deg, var(--fill-2) 25%, var(--fill-1) 37%, var(--fill-2) 63%);
+  background-size: 400% 100%; border-radius: 8px; animation: pf-shimmer 1.6s ease infinite; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+@keyframes pf-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+/* ── Badge / pill ─────────────────────────────────────────────────── */
+.pill { display: inline-flex; align-items: center; font: 700 var(--text-caption-1)/1 var(--font-body);
+  letter-spacing: 0.02em; color: var(--accent-on); background: var(--accent);
+  padding: 3px 9px; border-radius: var(--radius-pill); }
+
+/* ── App-placeholder tile (never a third-party logo) ────────────── */
+.app-tile { width: 36px; height: 36px; border-radius: 9px; background: var(--fill-3);
+  display: flex; align-items: center; justify-content: center; color: var(--fg-2); flex: none; }
+
+/* ── Full-screen cover / banner ──────────────────────────────────── */
+.banner { margin: 0 16px 16px; padding: 12px 14px; border-radius: var(--radius-lg);
+  background: var(--fill-3); display: flex; gap: 10px; align-items: flex-start; }
+.banner--danger { background: color-mix(in oklab, var(--danger) 14%, var(--surface)); }
+.banner-text { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg); }
+
+/* AX5 / Increase Contrast helper classes applied per-frame */
+.ax5 .row-title, .ax5 .navbar-title, .ax5 .sheet-title { font-size: 23px; line-height: 29px; }
+.ax5 .row { min-height: 72px; flex-wrap: wrap; align-items: flex-start; padding: 14px 16px; }
+.ax5 .row-value { width: 100%; margin-top: 4px; }
+.ax5 .btn--large { height: 58px; }
+.ax5 .large-title { font-size: 40px; line-height: 46px; }
+.increase-contrast { --sep: var(--fg-2); --border: var(--fg-2); }

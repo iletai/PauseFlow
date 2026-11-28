@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Settings (sheet) — P2 default</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  body { margin: 0; }
+  .st-sheet { top: 10%; }
+  .st-row-control { margin-left: auto; flex: none; }
+  .st-appearance .segmented { width: 190px; }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device">
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="island"></div>
+  <div class="screen" style="background:var(--bg);">
+    <div class="navbar"><span class="navbar-title">PauseFlow</span></div>
+    <div class="content">
+      <h1 class="large-title">PauseFlow</h1>
+      <div class="section"><div class="section-header">Active rules</div><div class="group"><div class="row"><div class="row-text"><div class="row-title" style="opacity:.3;">Rule</div></div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sheet-scrim"></div>
+  <div class="sheet st-sheet">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-bar" style="justify-content:flex-end;">
+      <span class="sheet-title" style="position:absolute;left:0;right:0;text-align:center;">Settings</span>
+      <button class="sheet-action">Done</button>
+    </div>
+    <div class="sheet-body">
+      <div class="section">
+        <div class="group st-appearance">
+          <div class="row">
+            <div class="row-text"><div class="row-title">Appearance</div></div>
+            <div class="st-row-control">
+              <div class="segmented" role="tablist" aria-label="Appearance">
+                <button role="tab" aria-selected="true">System</button>
+                <button role="tab" aria-selected="false">Light</button>
+                <button role="tab" aria-selected="false">Dark</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">Purchases</div>
+        <div class="group">
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">View Plans</div></div><svg class="row-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Restore Purchases</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Manage Subscription</div></div><svg class="row-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">Support</div>
+        <div class="group">
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Help & FAQ</div></div><svg class="row-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Contact Support</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Rate the App</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Share the App</div></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">Legal</div>
+        <div class="group">
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Privacy Policy</div></div></div>
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">Terms of Use</div></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="group">
+          <div class="row row-tap" tabindex="0" role="button"><div class="row-text"><div class="row-title">About</div></div><svg class="row-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>
