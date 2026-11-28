@@ -182,6 +182,9 @@ schemes:
     build:
       targets:
         PauseFlow: all
+        PauseFlowMonitor: all
+        PauseFlowShieldConfiguration: all
+        PauseFlowShieldAction: all
         PauseFlowTests: [test]
         PauseFlowUITests: [test]
     run:
@@ -205,6 +208,9 @@ schemes:
     build:
       targets:
         PauseFlow: all
+        PauseFlowMonitor: all
+        PauseFlowShieldConfiguration: all
+        PauseFlowShieldAction: all
     run:
       config: Debug-Staging
     profile:
@@ -217,6 +223,9 @@ schemes:
     build:
       targets:
         PauseFlow: all
+        PauseFlowMonitor: all
+        PauseFlowShieldConfiguration: all
+        PauseFlowShieldAction: all
     run:
       config: Debug-Prod
     profile:
