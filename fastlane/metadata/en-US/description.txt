@@ -1,1 +1,22 @@
-Full description: what the app does, for whom, key features.
+PauseFlow helps you stop doomscrolling before it starts.
+
+When you open an app you have chosen, PauseFlow puts a short pause in the way: a 10-second screen that asks, "Why are you opening this right now?" Most of the time that single question is enough to close the app.
+
+When you really need it, start a 3-minute break. The app opens for that time and locks again on its own when the timer ends.
+
+FEATURES
+- Choose the distracting apps to block with Apple's Screen Time controls.
+- A 10-second intention pause before each opening, with an optional question.
+- 3-minute break timer that re-locks the app automatically.
+- Strict Mode: a bedtime window with no skip button.
+- Home screen summary of how often you paused today.
+
+PRIVATE BY DESIGN
+PauseFlow runs on your device. It uses Apple's Screen Time frameworks, needs no account, and does not track you. Your blocked-app list and history never leave your iPhone.
+
+FREE AND PRO
+The free plan covers one blocked app. PauseFlow Pro unlocks unlimited apps and Strict Mode. Choose a weekly or yearly subscription with a free trial, or pay once for lifetime access.
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings > Apple ID > Subscriptions.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://apps-site-six.vercel.app/apps/pauseflow/privacy
