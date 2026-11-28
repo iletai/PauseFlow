@@ -1,1 +1,10 @@
-Explain anything the reviewer needs: demo account, sample data, sandbox purchase steps.
+PauseFlow blocks the apps you choose using Apple's Screen Time frameworks (FamilyControls, ManagedSettings, DeviceActivity). It requires the Family Controls (Individual) entitlement, which Apple has approved for this bundle ID.
+
+How to test:
+1. Install on a physical iPhone running iOS 18 or later. Screen Time features do not run in the Simulator.
+2. Complete onboarding. Tap "Allow" on the Screen Time permission prompt. The app does not work without it.
+3. Choose 1 or more apps with the Family Activity Picker. The free plan allows one blocked app.
+4. Open a chosen app. The shield appears with a 10-second intention pause. Tap "Continue" to open the app for a 3-minute break; the app locks again when the break ends.
+5. Strict Mode and more than one blocked app are Pro features. Purchase in the sandbox (no real charge) from the paywall, or use Restore Purchases in Settings.
+
+No account, login, or demo credentials are needed. The app makes no network requests except a read-only check of a public app-update configuration. Privacy: the app collects no data (see the App Privacy answers).
