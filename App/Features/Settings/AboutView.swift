@@ -12,6 +12,7 @@ struct AboutView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .listRowBackground(Theme.surface)
 
             legalSection
 
@@ -20,7 +21,9 @@ struct AboutView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
+            .listRowBackground(Theme.surface)
         }
+        .pfList()
         .navigationTitle("about.title")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("about.root")
@@ -37,6 +40,7 @@ struct AboutView: View {
                     Link("about.terms", destination: url)
                 }
             }
+            .listRowBackground(Theme.surface)
         }
     }
 }

@@ -1,43 +1,94 @@
 import BaseNavigationStack
 import SwiftUI
 
-/// Pushed screens. Recipes (tabs, deep links): skill `iletai-libs` references/navigation.md.
+/// Pushed screens (inside the Settings sheet's own stack).
 enum AppRoute: Hashable, Sendable {
-    case settings
+    case help
+    case about
 }
 
-/// Sheets. Hash by `id` if a payload is not Hashable.
+/// Sheets. `ruleEditor(nil)` creates a new rule. Hash by `id`.
 enum AppSheet: Identifiable, Hashable, Sendable {
+    case settings
     case paywall
+    case ruleEditor(UUID?)
+
     var id: String {
         switch self {
+        case .settings: "settings"
         case .paywall: "paywall"
+        case .ruleEditor(let ruleID): "ruleEditor-\(ruleID?.uuidString ?? "new")"
         }
     }
 }
 
-/// Full-screen covers; keep the placeholder until the app needs one.
+extension AppSheet: SheetPresentable {
+    var sheetOptions: SheetOptions {
+        switch self {
+        case .ruleEditor: SheetOptions(detents: [.medium, .large], dragIndicator: .visible)
+        case .settings: SheetOptions(detents: [.large], dragIndicator: .visible)
+        case .paywall: SheetOptions(detents: [.large], dragIndicator: .visible)
+        }
+    }
+}
+
+/// Full-screen covers.
 enum AppCover: Identifiable, Hashable, Sendable {
-    case unused
-    var id: String { "unused" }
+    case pauseSession(UUID)
+
+    var id: String {
+        switch self {
+        case .pauseSession(let ruleID): "pauseSession-\(ruleID.uuidString)"
+        }
+    }
 }
 
 typealias AppRouter = NavigationRouter<AppRoute, AppSheet, AppCover>
 
 struct AppRouteView: View {
     let route: AppRoute
+
     var body: some View {
         switch route {
-        case .settings: SettingsView()
+        case .help: HelpView()
+        case .about: AboutView()
         }
     }
 }
 
 struct AppSheetView: View {
     let sheet: AppSheet
+
     var body: some View {
         switch sheet {
+        case .settings: SettingsContainer()
         case .paywall: PaywallHostView()
+        case .ruleEditor(let ruleID): RuleEditorView(ruleID: ruleID)
         }
+    }
+}
+
+struct AppCoverView: View {
+    let cover: AppCover
+
+    var body: some View {
+        switch cover {
+        case .pauseSession(let ruleID): PauseSessionView(ruleID: ruleID)
+        }
+    }
+}
+
+/// Settings owns a nested router so Help and About push inside the sheet.
+struct SettingsContainer: View {
+    @State private var router = AppRouter()
+
+    var body: some View {
+        BaseNavigationContainer(
+            router: router,
+            content: { SettingsView() },
+            destination: { AppRouteView(route: $0) },
+            sheet: { _ in EmptyView() },
+            cover: { _ in EmptyView() }
+        )
     }
 }
