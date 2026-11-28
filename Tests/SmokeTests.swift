@@ -1,6 +1,7 @@
 import Testing
 @testable import PauseFlow
 
+@MainActor
 struct SmokeTests {
     @Test func appBuildsHome() {
         _ = HomeView()

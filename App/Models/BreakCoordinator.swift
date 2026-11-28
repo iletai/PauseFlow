@@ -1,24 +1,31 @@
 import DeviceActivity
 import Foundation
 
-/// Starts a break: lifts the rule's shield and asks DeviceActivity to bring it back when the break ends.
+/// Starts a break: asks DeviceActivity to bring the shield back when the break ends, then lifts the rule's shield.
+/// Fail-closed: if monitoring cannot start, nothing is lifted and the error is thrown to the caller.
 enum BreakCoordinator {
-    @MainActor
-    static func begin(for rule: PlannedRule, now: Date = .now, planStore: ShieldPlanStore = ShieldPlanStore()) {
-        let timer = BreakTimer(startedAt: now, minutes: rule.breakMinutes)
-        planStore.startBreak(ruleID: rule.id, endsAt: timer.endsAt)
-        ShieldController.clear(ruleID: rule.id)
+    typealias MonitorStarter = @Sendable (DeviceActivityName, DeviceActivitySchedule) throws -> Void
 
+    /// Production starter. Injected in tests.
+    static let systemMonitor: MonitorStarter = { name, schedule in
+        try DeviceActivityCenter().startMonitoring(name, during: schedule)
+    }
+
+    @MainActor
+    static func begin(
+        for rule: PlannedRule,
+        now: Date = .now,
+        planStore: ShieldPlanStore = ShieldPlanStore(),
+        monitor: MonitorStarter = systemMonitor
+    ) throws {
+        let timer = BreakTimer(startedAt: now, minutes: rule.breakMinutes)
         let plan = BreakSchedule(timer: timer)
         let schedule = DeviceActivitySchedule(
             intervalStart: plan.start, intervalEnd: plan.end, repeats: false, warningTime: plan.warning
         )
-        do {
-            try DeviceActivityCenter().startMonitoring(ShieldController.breakActivity(for: rule.id), during: schedule)
-        } catch {
-            // shortcut: fail open. The shield returns when the app is next active (endExpiredBreaks); a
-            // dedicated fallback timer is needed if monitoring proves unreliable on device [unverified].
-            Log.app.error("Break monitoring failed: \(error.localizedDescription)")
-        }
+        // Monitoring first: only when the re-shield is guaranteed to be scheduled may the shield come off.
+        try monitor(ShieldController.breakActivity(for: rule.id), schedule)
+        planStore.startBreak(ruleID: rule.id, endsAt: timer.endsAt)
+        ShieldController.clear(ruleID: rule.id)
     }
 }

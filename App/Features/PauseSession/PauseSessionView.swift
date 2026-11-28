@@ -23,6 +23,7 @@ private struct PauseSessionContent: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model: PauseSessionModel
     @State private var completed = false
+    @State private var breakFailed = false
     @ScaledMetric(relativeTo: .largeTitle) private var orbSize = 260
     @ScaledMetric(relativeTo: .largeTitle) private var countdownSize = 96
 
@@ -71,6 +72,9 @@ private struct PauseSessionContent: View {
             .toolbarBackground(.hidden, for: .navigationBar)
         }
         .sensoryFeedback(.success, trigger: completed)
+        .alert("pause.break.error", isPresented: $breakFailed) {
+            Button("home.error.action") { complete() }
+        }
         .task { await model.run() }
         .accessibilityIdentifier("pause.session")
     }
@@ -136,8 +140,15 @@ private struct PauseSessionContent: View {
 
     private func complete() {
         guard model.canContinue else { return }
+        do {
+            try BreakCoordinator.begin(for: rule.planned)
+        } catch {
+            // Fail-closed: the shield stays on; the user can retry or close.
+            Log.app.error("Could not start the break: \(error.localizedDescription)")
+            breakFailed = true
+            return
+        }
         PauseStats().record(skipped: false)
-        BreakCoordinator.begin(for: rule.planned)
         completed = true
         Task {
             try? await Task.sleep(for: .milliseconds(350))

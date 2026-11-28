@@ -1043,6 +1043,23 @@
         }
       }
     },
+    "pause.break.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start your break. Try again."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không bắt đầu được phần nghỉ. Hãy thử lại."
+          }
+        }
+      }
+    },
     "pause.close": {
       "extractionState": "manual",
       "localizations": {
