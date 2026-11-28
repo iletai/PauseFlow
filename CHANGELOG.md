@@ -6,4 +6,5 @@ All notable user-facing changes. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
-- First release.
+- First release: pause the apps you choose with a breathing moment, an intention prompt and a short break, all on-device with no account.
+- Dawn Mist design in light and dark, English and Vietnamese.

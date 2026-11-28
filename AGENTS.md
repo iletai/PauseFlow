@@ -4,7 +4,15 @@ Single source of truth for AI coding agents (Claude Code, Codex, OpenCode, Curso
 
 ## What this app is
 
-<!-- One paragraph: what PauseFlow does and for whom. -->
+PauseFlow is a mindful app interceptor for iPhone (18-35 year olds who open TikTok/Instagram/YouTube on autopilot). Apps chosen with `FamilyActivityPicker` are shielded with Screen Time APIs; opening one shows the Dawn Mist shield, and "Pause First" leads to an in-app Pause Session (intention prompt + countdown) that unlocks a 2-5 minute break, after which the shield returns. 100% on-device, no account. Spec: `docs/product/SPEC.md`; design: `docs/design/`.
+
+### Screen Time architecture
+
+- `Shared/` is compiled into the app and the three extensions. Rules live in SwiftData (App Group container); every change writes a `PlannedRule` mirror + break state to the App Group `UserDefaults` (`ShieldPlanStore`), which the extensions read. App Group id: `APP_GROUP_ID` in each target's Info.plist.
+- One named `ManagedSettingsStore` per rule (`ShieldController`). Break = shield lifted + a 15 min `DeviceActivity` schedule whose `warningTime` fires `intervalWillEndWarning` at break end (monitor extension re-shields); the app also re-shields on foreground.
+- Shield -> app: a `ShieldActionDelegate` cannot open the app, so "Pause First" posts a local notification (and sets `pendingPauseRuleID`); tapping it, or opening the app, presents the Pause Session. [unverified on device]
+- Free plan = 1 active rule; Strict Mode needs Pro (`PlanGate`).
+- DEBUG-only launch args for the UI gallery: `-debugRoute`, `-debugSeedRule`, `-debugResetRules` (`DebugRoute.swift`).
 
 ## Architecture
 
