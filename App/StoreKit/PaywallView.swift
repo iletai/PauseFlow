@@ -47,6 +47,8 @@ struct PaywallView: View {
                 .padding(.top)
             }
             .subscriptionStoreControlStyle(.picker)
+            // PaywallHostView already draws the close X in the toolbar; hide Apple's own dismiss button.
+            .storeButton(.hidden, for: .cancellation)
             .storeButton(.visible, for: .restorePurchases)
 
             Divider().padding(.horizontal)
