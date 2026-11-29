@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — System Shield — P2 default (light blur)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  /*
+    ManagedSettings ShieldConfiguration API limits — this view may ONLY set:
+      icon (UIImage), title (ShieldConfiguration.Label), subtitle (Label),
+      primaryButtonLabel (Label) + primaryButtonBackgroundColor,
+      secondaryButtonLabel (Label, optional), backgroundBlurStyle, backgroundColor.
+    It CANNOT: show a countdown or timer, accept text input, run animation,
+    render a custom view hierarchy, deep-link, or open the host app directly.
+    Button taps are handled by ShieldActionDelegate (close / defer); routing the
+    "Pause First" tap into the in-app Pause Session screen is a notification/
+    URL-scheme hand-off done by the delegate, not drawn here [unverified — see
+    APP-DESIGN.md §8]. No custom views beyond the six slots above are rendered.
+  */
+  body { margin: 0; }
+  .shield-bg { position: absolute; inset: 0; background: var(--pf-canvas); }
+  .shield-blur { position: absolute; inset: 0; backdrop-filter: blur(28px) saturate(140%); background: rgba(234,241,242,0.55); }
+  .shield-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 32px; gap: 18px; }
+  .shield-icon { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+  .shield-title { font: 700 var(--text-title-1)/var(--leading-title-1) var(--font-display); color: var(--fg); text-align: center; margin: 0; }
+  .shield-subtitle { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); text-align: center; margin: 0; max-width: 300px; }
+  .shield-buttons { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device">
+  <div class="screen" style="background:none;">
+    <div class="shield-bg"></div>
+    <div class="shield-blur"></div>
+    <div class="shield-content">
+      <div class="shield-icon" aria-hidden="true"><div class="orb orb--static" style="width:120px;height:120px;"></div></div>
+      <h1 class="shield-title">Take a breath.</h1>
+      <p class="shield-subtitle">Why are you opening this right now?</p>
+      <div class="shield-buttons">
+        <button class="btn btn--large btn--prominent">Close</button>
+        <button class="btn btn--large btn--plain">Pause First</button>
+      </div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="island"></div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

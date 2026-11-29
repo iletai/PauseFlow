@@ -1,1 +1,22 @@
-Mô tả đầy đủ: app làm gì, cho ai, tính năng chính.
+PauseFlow giúp bạn dừng việc lướt vô thức trước khi nó bắt đầu.
+
+Khi bạn mở một ứng dụng đã chọn, PauseFlow đặt một khoảng dừng ngắn: màn hình 10 giây hỏi "Bạn đang mở ứng dụng này để làm gì?". Nhiều khi chỉ một câu hỏi đó là đủ để bạn đóng ứng dụng.
+
+Khi thật sự cần, hãy bắt đầu một phiên nghỉ 3 phút. Ứng dụng mở trong thời gian đó và tự khóa lại khi hết giờ.
+
+TÍNH NĂNG
+- Chọn các ứng dụng gây xao nhãng để chặn bằng công cụ Thời gian sử dụng của Apple.
+- Khoảng dừng 10 giây trước mỗi lần mở, kèm câu hỏi tùy chọn.
+- Bộ đếm nghỉ 3 phút, tự khóa lại khi hết giờ.
+- Chế độ Nghiêm ngặt: khung giờ đi ngủ, không có nút bỏ qua.
+- Tóm tắt trên màn hình chính: hôm nay bạn đã dừng lại bao nhiêu lần.
+
+RIÊNG TƯ TỪ THIẾT KẾ
+PauseFlow chạy trên thiết bị của bạn. Ứng dụng dùng các framework Thời gian sử dụng của Apple, không cần tài khoản và không theo dõi bạn. Danh sách ứng dụng bị chặn và lịch sử không rời khỏi iPhone.
+
+MIỄN PHÍ VÀ PRO
+Gói miễn phí chặn một ứng dụng. PauseFlow Pro mở khóa không giới hạn ứng dụng và Chế độ Nghiêm ngặt. Chọn gói hằng tuần hoặc hằng năm có dùng thử miễn phí, hoặc trả một lần để dùng trọn đời.
+Gói đăng ký tự gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Quản lý hoặc hủy trong Cài đặt > Apple ID > Đăng ký.
+
+Điều khoản sử dụng (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Chính sách quyền riêng tư: https://iletai.dev/apps/pauseflow/privacy

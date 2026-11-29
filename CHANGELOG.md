@@ -4,6 +4,10 @@ All notable user-facing changes. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-29
+
 ### Added
 
-- First release.
+- First release: pause the apps you choose with a breathing moment, an intention prompt and a short break, all on-device with no account.
+- Dawn Mist design in light and dark, English and Vietnamese.
+- PauseFlow Pro: weekly (3-day free trial), annual, and lifetime unlock, with restore purchases.

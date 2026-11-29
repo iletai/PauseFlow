@@ -1,1 +1,5 @@
-First release.
+Welcome to PauseFlow 1.0.
+
+Pause before you open the apps that pull you in. Choose the apps to slow down, answer one quick question, and take a short break when you need one. Strict Mode keeps your bedtime free of scrolling.
+
+No account and no tracking. Your settings stay on your iPhone.

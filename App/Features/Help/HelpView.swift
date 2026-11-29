@@ -15,8 +15,10 @@ struct HelpView: View {
                     } label: {
                         Text(faq.questionKey)
                     }
+                    .frame(minHeight: Theme.minTarget)
                 }
             }
+            .listRowBackground(Theme.surface)
 
             Section("help.contact") {
                 if let email = AppConfiguration.supportEmail, let url = URL(string: "mailto:\(email)") {
@@ -35,9 +37,11 @@ struct HelpView: View {
                     }
                 }
             }
+            .listRowBackground(Theme.surface)
 
             legalSection
         }
+        .pfList()
         .navigationTitle("help.title")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("help.root")
@@ -54,6 +58,7 @@ struct HelpView: View {
                     Link("help.terms", destination: url)
                 }
             }
+            .listRowBackground(Theme.surface)
         }
     }
 }

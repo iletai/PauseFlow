@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <radialGradient id="orb" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#D7ECE1"/>
+      <stop offset="0.45" stop-color="#BFE0D3"/>
+      <stop offset="1" stop-color="#8DBBC0"/>
+    </radialGradient>
+    <radialGradient id="highlight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="600" cy="600" r="400" fill="none" stroke="#46606A" stroke-opacity="0.72" stroke-width="3"/>
+
+  <circle cx="600" cy="600" r="260" fill="url(#orb)"/>
+  <ellipse cx="500" cy="480" rx="140" ry="112" fill="url(#highlight)"/>
+
+  <rect x="860" y="330" width="120" height="120" rx="26" fill="none" stroke="#46606A" stroke-width="7" stroke-dasharray="9 11" transform="rotate(8 920 390)"/>
+  <rect x="860" y="760" width="108" height="108" rx="24" fill="none" stroke="#46606A" stroke-width="7" stroke-dasharray="9 11" transform="rotate(-12 914 814)"/>
+  <rect x="210" y="560" width="96" height="96" rx="22" fill="none" stroke="#46606A" stroke-width="7" stroke-dasharray="9 11" transform="rotate(16 258 608)"/>
+</svg>

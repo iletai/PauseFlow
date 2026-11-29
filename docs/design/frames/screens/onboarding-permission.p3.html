@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Onboarding Permission — P3 dense/edge (390)</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<style>
+  body { margin: 0; }
+  .perm-screen { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 0 24px; }
+  .perm-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; width: 100%; max-width: 300px; }
+  .perm-icon-wrap { width: 88px; height: 88px; border-radius: 50%; background: var(--pf-mist-fill); display: flex; align-items: center; justify-content: center; color: var(--pf-accent); }
+  .perm-title { font: 700 26px/32px var(--font-display); color: var(--fg); text-align: center; margin: 0; text-wrap: balance; }
+  .perm-body { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); text-align: center; margin: 0; }
+  .perm-cta { padding: 0 0 var(--chrome-home-inset); width: 100%; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body data-appearance="light">
+<div class="device device--small">
+  <div class="screen perm-screen">
+    <div class="navbar navbar--glass">
+      <button class="navbar-item navbar-item--leading" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="perm-hero">
+      <div class="perm-icon-wrap" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2h12M6 22h12M7 2c0 5 2 6 5 8-3 2-5 3-5 8M17 2c0 5-2 6-5 8 3 2 5 3 5 8"/>
+        </svg>
+      </div>
+      <h1 class="perm-title">Allow Screen Time access</h1>
+      <p class="perm-body">PauseFlow uses Apple Screen Time to pause the apps you choose. Nothing leaves your iPhone.</p>
+    </div>
+
+    <div class="perm-cta">
+      <button class="btn btn--large btn--prominent">Allow Screen Time Access</button>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <svg width="20.3" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="19.3" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5a12 12 0 0 1 16 0"/><path d="M5 8a8 8 0 0 1 10 0"/><circle cx="10" cy="11.3" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="29" height="13.7" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="24.8" height="12.8" rx="3.2"/><rect x="2.4" y="2.4" width="19" height="9.2" rx="1.8" fill="currentColor" stroke="none"/><rect x="26" y="4.5" width="2.4" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+  </div>
+  <div class="home-indicator"></div>
+</div>
+</body>
+</html>

@@ -1,1 +1,1 @@
-screentime,appblocker,doomscrolling,focustimer,onesec,opal,screenzen,digitaldetox,applock,mindful
+screentime,appblocker,doomscrolling,focustimer,applock,mindful,selfcontrol,screenlimit,digitaldetox

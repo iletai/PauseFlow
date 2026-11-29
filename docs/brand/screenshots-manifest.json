@@ -1,50 +1,42 @@
 [
   {
-    "screenshot": "raw/01-home.png",
-    "title": "Transform Your Sleep",
-    "subtitle": "AI-powered sleep experiments",
-    "gradient": "purple-night",
+    "screenshot": "raw/01-onboarding.png",
+    "title": "Take a breath.",
+    "subtitle": "",
+    "gradient_custom": "#EAF1F2,#D5E4E6,#CFE6DB",
     "device": "iphone-17-pro",
-    "filename": "01-home.png"
+    "filename": "01-onboarding.png"
   },
   {
-    "screenshot": "raw/02-stats.png",
-    "title": "Deep Insights",
-    "subtitle": "Understand your sleep patterns",
-    "gradient": "teal-ocean",
+    "screenshot": "raw/02-home.png",
+    "title": "Paused 14 times today",
+    "subtitle": "",
+    "gradient_custom": "#E3EEF0,#CFE0E3,#C4DFD2",
     "device": "iphone-17-pro",
-    "filename": "02-stats.png"
+    "filename": "02-home.png"
   },
   {
-    "screenshot": "raw/03-detail.png",
-    "title": "Every Detail Matters",
-    "subtitle": "Hour-by-hour breakdown",
-    "gradient": "rose-gold",
+    "screenshot": "raw/03-pause.png",
+    "title": "Take a breath.",
+    "subtitle": "",
+    "gradient_custom": "#EAF1F2,#D0E3E4,#BFE0D3",
     "device": "iphone-17-pro",
-    "filename": "03-detail.png"
+    "filename": "03-pause.png"
   },
   {
-    "screenshot": "raw/04-settings.png",
-    "title": "Your Preferences",
-    "subtitle": "Personalized for you",
-    "gradient": "morning-sky",
+    "screenshot": "raw/04-private.png",
+    "title": "Private, zero-account, 100% on-device",
+    "subtitle": "",
+    "gradient_custom": "#E6F0F1,#D5E4E6,#CFE6DB",
     "device": "iphone-17-pro",
-    "filename": "04-settings.png"
+    "filename": "04-private.png"
   },
   {
-    "screenshot": "raw/05-onboarding.png",
-    "title": "Get Started in Seconds",
-    "subtitle": "No setup required",
-    "gradient": "coral-burst",
+    "screenshot": "raw/05-paywall.png",
+    "title": "Unlock Unlimited Apps",
+    "subtitle": "",
+    "gradient_custom": "#0C1416,#162124,#1E3A33",
     "device": "iphone-17-pro",
-    "filename": "05-onboarding.png"
-  },
-  {
-    "screenshot": "raw/06-paywall.png",
-    "title": "Unlock Everything",
-    "subtitle": "Premium features await",
-    "gradient": "deep-space",
-    "device": "iphone-17-pro",
-    "filename": "06-paywall.png"
+    "filename": "05-paywall.png"
   }
 ]

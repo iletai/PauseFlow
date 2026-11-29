@@ -48,11 +48,14 @@ targets:
     platform: iOS
     sources:
       - path: App
+      - path: Shared
     settings:
       base:
         # Own variable: a project-level PRODUCT_BUNDLE_IDENTIFIER would also give the test bundles the app's id.
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER)
         TARGETED_DEVICE_FAMILY: "1"
+        # Sage accent (light #2F6B58 / dark #8CCBB0) from AccentColor.colorset.
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       configs:
         # Debug-* keep DEBUG on top of the env condition from the xcconfig (partial match on config name).
         debug:
@@ -77,10 +80,12 @@ targets:
         APP_STORE_URL: $(APP_STORE_URL)
         # dev | staging | prod, read by AppConfiguration.environment.
         APP_ENV: $(APP_ENV)
+        # App Group shared with the Screen Time extensions (Config/Shared.xcconfig).
+        APP_GROUP_ID: $(APP_GROUP_ID)
         # In-app legal/support links (apps-site). Literal URLs here: xcconfig would cut them at "//".
         SUPPORT_EMAIL: $(SUPPORT_EMAIL)
-        PRIVACY_POLICY_URL: https://apps-site-six.vercel.app/apps/pauseflow/privacy
-        SUPPORT_URL: https://apps-site-six.vercel.app/apps/pauseflow/support
+        PRIVACY_POLICY_URL: https://iletai.dev/apps/pauseflow/privacy
+        SUPPORT_URL: https://iletai.dev/apps/pauseflow/support
         TERMS_OF_USE_URL: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
         NSHumanReadableCopyright: "© 2026 iletai"
         UISupportedInterfaceOrientations:
@@ -95,6 +100,8 @@ targets:
     platform: iOS
     sources:
       - path: Extensions/Monitor
+      - path: Shared
+        excludes: ["Resources/**"]  # colour assets are only needed by the app and the shield UI
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER).monitor
@@ -104,6 +111,8 @@ targets:
       path: Extensions/Monitor/Info.plist
       properties:
         CFBundleDisplayName: PauseFlowMonitor
+        # Read by AppGroup.id; the same xcconfig variable feeds the entitlements.
+        APP_GROUP_ID: $(APP_GROUP_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -115,15 +124,21 @@ targets:
     platform: iOS
     sources:
       - path: Extensions/ShieldConfiguration
+      - path: Shared
+      - path: App/Resources/Localizable.xcstrings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER).shieldconfig
+        # The xcconfig's app icon name does not exist in this extension's catalogs.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
         CODE_SIGN_ENTITLEMENTS: Config/Entitlements/Extensions.entitlements
         TARGETED_DEVICE_FAMILY: "1"
     info:
       path: Extensions/ShieldConfiguration/Info.plist
       properties:
         CFBundleDisplayName: PauseFlowShieldConfiguration
+        # Read by AppGroup.id; the same xcconfig variable feeds the entitlements.
+        APP_GROUP_ID: $(APP_GROUP_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -135,6 +150,9 @@ targets:
     platform: iOS
     sources:
       - path: Extensions/ShieldAction
+      - path: Shared
+        excludes: ["Resources/**"]  # colour assets are only needed by the app and the shield UI
+      - path: App/Resources/Localizable.xcstrings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER).shieldaction
@@ -144,6 +162,8 @@ targets:
       path: Extensions/ShieldAction/Info.plist
       properties:
         CFBundleDisplayName: PauseFlowShieldAction
+        # Read by AppGroup.id; the same xcconfig variable feeds the entitlements.
+        APP_GROUP_ID: $(APP_GROUP_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -182,6 +202,9 @@ schemes:
     build:
       targets:
         PauseFlow: all
+        PauseFlowMonitor: all
+        PauseFlowShieldConfiguration: all
+        PauseFlowShieldAction: all
         PauseFlowTests: [test]
         PauseFlowUITests: [test]
     run:
@@ -205,6 +228,9 @@ schemes:
     build:
       targets:
         PauseFlow: all
+        PauseFlowMonitor: all
+        PauseFlowShieldConfiguration: all
+        PauseFlowShieldAction: all
     run:
       config: Debug-Staging
     profile:
@@ -217,6 +243,9 @@ schemes:
     build:
       targets:
         PauseFlow: all
+        PauseFlowMonitor: all
+        PauseFlowShieldConfiguration: all
+        PauseFlowShieldAction: all
     run:
       config: Debug-Prod
     profile:

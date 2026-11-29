@@ -2,7 +2,7 @@ import StoreKit
 import SwiftUI
 import UIKit
 
-/// Settings hub: appearance, support, legal links, about. `--with storekit` adds a Purchases section.
+/// Settings hub: appearance, purchases, support, legal links, about. Lives in a sheet with its own router (Help/About push inside it).
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -12,11 +12,12 @@ struct SettingsView: View {
     var body: some View {
         Form {
             appearanceSection
+            PurchasesSection()
             supportSection
             legalSection
             aboutSection
-            PurchasesSection()
         }
+        .pfList()
         .navigationTitle("settings.title")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -37,13 +38,12 @@ struct SettingsView: View {
             .pickerStyle(.segmented)
             .labelsHidden()
         }
+        .listRowBackground(Theme.surface)
     }
 
     private var supportSection: some View {
         Section("settings.support") {
-            NavigationLink {
-                HelpView()
-            } label: {
+            NavigationLink(value: AppRoute.help) {
                 Label("settings.help", systemImage: "questionmark.circle")
             }
             .accessibilityIdentifier("settings.help")
@@ -72,6 +72,7 @@ struct SettingsView: View {
                 Label("settings.systemSettings", systemImage: "gearshape.2")
             }
         }
+        .listRowBackground(Theme.surface)
     }
 
     @ViewBuilder
@@ -89,18 +90,18 @@ struct SettingsView: View {
                     }
                 }
             }
+            .listRowBackground(Theme.surface)
         }
     }
 
     private var aboutSection: some View {
         Section("settings.about") {
-            NavigationLink {
-                AboutView()
-            } label: {
+            NavigationLink(value: AppRoute.about) {
                 Label("settings.about", systemImage: "info.circle")
             }
             .accessibilityIdentifier("settings.about")
         }
+        .listRowBackground(Theme.surface)
     }
 
     private func openSystemSettings() {

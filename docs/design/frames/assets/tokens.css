@@ -1,0 +1,181 @@
+/* PauseFlow — bound ios-native tokens.css, verbatim, PLUS the app token layer
+   from APP-DESIGN.md §2. Every screen links this file first. Never retype
+   these blocks inside a screen file; never write raw hex outside this file. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: #F2F2F7;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-warm: #FFFFFF;
+  --fill-1: rgba(120, 120, 128, 0.20);
+  --fill-2: rgba(120, 120, 128, 0.16);
+  --fill-3: rgba(118, 118, 128, 0.12);
+  --fill-4: rgba(116, 116, 128, 0.08);
+
+  /* Text */
+  --fg: #000000;
+  --fg-2: #6C6C70;
+  --meta: #8A8A8E;
+  --muted: #C7C7CC;
+  --fg-on-accent: #FFFFFF;
+
+  /* Separators / borders */
+  --sep: #E3E3E8;
+  --border: #D1D1D6;
+  --border-soft: #E5E5EA;
+  --field-stroke: #CCCCCC;
+  --chevron: #C4C4C7;
+
+  /* Accent (overridden below by PauseFlow sage) */
+  --accent: #007AFF;
+  --accent-hover: #0071E3;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --focus-ring: rgba(0, 122, 255, 0.45);
+  --danger: #FF3B30;
+  --success: #34C759;
+  --warn: #FF9500;
+
+  /* Type */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --font-rounded: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", system-ui, sans-serif;
+
+  --text-large-title: 34px; --leading-large-title: 41px; --tracking-large-title: 0.37px;
+  --text-title-1: 28px; --leading-title-1: 34px;
+  --text-title-2: 22px; --leading-title-2: 28px;
+  --text-title-3: 20px; --leading-title-3: 25px;
+  --text-headline: 17px; --leading-headline: 22px;
+  --text-body: 17px; --leading-body: 22px;
+  --text-callout: 16px; --leading-callout: 21px;
+  --text-subheadline: 15px; --leading-subheadline: 20px;
+  --text-footnote: 13px; --leading-footnote: 18px;
+  --text-caption-1: 12px; --leading-caption-1: 16px;
+  --text-caption-2: 11px; --leading-caption-2: 13px;
+  --leading-tight: 1.15;
+  --tracking-display: -0.41px;
+
+  /* Spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+  /* Radii */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-card: 20px;
+  --radius-xl: 22px; --radius-pill: 999px;
+
+  /* Elevation */
+  --elev-flat: none;
+  --elev-raised: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --elev-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+
+  /* Liquid Glass (navigation layer only) */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --glass-blur: blur(20px) saturate(180%);
+
+  /* Motion */
+  --motion-fast: 120ms; --motion-base: 250ms; --motion-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* Device frame */
+  --device-w: 402px; --device-h: 874px;
+  --device-w-small: 390px; --device-h-small: 844px;
+  --device-w-max: 440px; --device-h-max: 956px;
+  --device-radius: 55px;
+
+  /* System chrome (measured, do not invent) */
+  --chrome-status-h: 62px;
+  --chrome-status-h-notch: 47px;
+  --chrome-time-x-notch: 41px;
+  --chrome-trailing-notch: 27px;
+  --chrome-nav-h: 44px;
+  --chrome-home-inset: 34px;
+  --chrome-time-x: 57px;
+  --chrome-trailing: 40px;
+  --chrome-icon-gap: 8.5px;
+  --chrome-island-w: 126px;
+  --chrome-island-h: 37.33px;
+  --chrome-island-y: 11px;
+  --chrome-home-w: 134px;
+  --chrome-home-h: 5px;
+  --chrome-home-bottom: 8px;
+
+  /* ── PauseFlow app token layer (APP-DESIGN.md §2) ───────────────────── */
+  --pf-canvas: #EAF1F2;
+  --pf-surface: #F8FBFB;
+  --pf-mist-fill: #D5E4E6;
+  --pf-ink: #14262B;
+  --pf-ink-2: #46606A;
+  --pf-separator: rgba(20, 38, 43, .14);
+  --pf-accent: #2F6B58;
+  --pf-on-accent: #FFFFFF;
+  --pf-accent-soft: #CFE6DB;
+  --pf-danger: #B3261E;
+  --pf-orb-core: #BFE0D3;
+  --pf-orb-edge: #8DBBC0;
+
+  /* App overrides onto the bound semantic roles — sage replaces system blue */
+  --bg: var(--pf-canvas);
+  --surface: var(--pf-surface);
+  --fg: var(--pf-ink);
+  --fg-2: var(--pf-ink-2);
+  --sep: var(--pf-separator);
+  --accent: var(--pf-accent);
+  --accent-on: var(--pf-on-accent);
+  --accent-soft: var(--pf-accent-soft);
+  --danger: var(--pf-danger);
+}
+
+:root[data-theme="dark"], .dark {
+  --pf-canvas: #0C1416;
+  --pf-surface: #162124;
+  --pf-mist-fill: #1F2E32;
+  --pf-ink: #E4EFF0;
+  --pf-ink-2: #9FB6BB;
+  --pf-separator: rgba(228, 239, 240, .16);
+  --pf-accent: #8CCBB0;
+  --pf-on-accent: #0C1416;
+  --pf-accent-soft: #1E3A33;
+  --pf-danger: #FF8A80;
+  --pf-orb-core: #3E6F63;
+  --pf-orb-edge: #2A4B52;
+
+  --bg: var(--pf-canvas);
+  --bg-elevated: #0C1416;
+  --surface: var(--pf-surface);
+  --fg: var(--pf-ink);
+  --fg-2: var(--pf-ink-2);
+  --meta: #7E949A;
+  --muted: #3A4A4E;
+  --sep: var(--pf-separator);
+  --border: #2A3A3E;
+  --accent: var(--pf-accent);
+  --accent-on: var(--pf-on-accent);
+  --accent-soft: var(--pf-accent-soft);
+  --danger: var(--pf-danger);
+  --chevron: #4C5E62;
+  --glass: rgba(22, 33, 36, 0.72);
+  --glass-strong: rgba(22, 33, 36, 0.88);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --fg-2: #223438; --sep: #46606A; --border: #46606A; }
+}

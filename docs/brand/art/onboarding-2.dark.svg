@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <radialGradient id="orbDark" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#5E9387"/>
+      <stop offset="0.45" stop-color="#3E6F63"/>
+      <stop offset="1" stop-color="#2A4B52"/>
+    </radialGradient>
+    <radialGradient id="highlightDark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizonDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F2E32" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#1F2E32" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#1F2E32" stop-opacity="0.9"/>
+    </linearGradient>
+    <clipPath id="orbClipDark">
+      <circle cx="600" cy="600" r="260"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="600" cy="600" r="330" fill="none" stroke="#8CCBB0" stroke-opacity="0.48" stroke-width="3"/>
+
+  <circle cx="600" cy="600" r="260" fill="url(#orbDark)"/>
+  <ellipse cx="500" cy="480" rx="140" ry="112" fill="url(#highlightDark)"/>
+
+  <rect x="0" y="660" width="1200" height="540" fill="url(#horizonDark)" clip-path="url(#orbClipDark)"/>
+  <rect x="0" y="690" width="1200" height="60" fill="#162124" opacity="0.5" clip-path="url(#orbClipDark)"/>
+</svg>

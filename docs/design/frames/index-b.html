@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PauseFlow — Batch B gallery</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<style>
+  .gallery-head { padding: 32px 40px 0; font-family: var(--font-body); }
+  .gallery-head h1 { font: 700 28px/1.2 var(--font-display); color: var(--pf-ink); margin: 0 0 4px; }
+  .gallery-head p { font: 400 15px/1.5 var(--font-body); color: var(--pf-ink-2); margin: 0; max-width: 760px; }
+  .screen-group { padding: 8px 40px 8px; }
+  .screen-group h2 { font: 700 20px/1.3 var(--font-display); color: var(--pf-ink); margin: 32px 0 4px; }
+  .screen-group .screen-note { font: 400 13px/1.5 var(--font-body); color: var(--pf-ink-2); margin: 0 0 16px; max-width: 760px; }
+  .row-frames { display: flex; flex-wrap: wrap; gap: 36px; }
+  iframe { border: 0; border-radius: var(--device-radius); box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.22); background: #fff; }
+</style>
+</head>
+<body>
+<div class="gallery-head">
+  <h1>PauseFlow — Batch B</h1>
+  <p>Direction: Dawn Mist, reused verbatim from Batch A (assets/tokens.css, assets/components.css, measured status-bar block). Light + dark, six perspectives per screen where applicable (n/a cells explained in states.md). Paywall (sheet/cover) → Settings (sheet) → Help (push) → About (push). Single NavigationStack, no tab bar.</p>
+</div>
+
+<div class="screen-group">
+  <h2>1 · Paywall (sheet/full-screen cover)</h2>
+  <p class="screen-note">P1 n/a: the store view always has products once reachable, so there is no cold/empty variant. SubscriptionStoreView lists auto-renewable products only (Weekly, Annual); Lifetime is a separate ProductView row below it — see HTML comment in paywall.p2.html. P4 draws all three reachable degraded sub-states as separate frames (loading / failed / unavailable).</p>
+  <div class="row-frames">
+    <div class="frame-cell"><iframe src="screens/paywall.p2.html" width="402" height="874"></iframe><div class="frame-caption"><b>P2</b> default (Annual pre-selected)</div></div>
+    <div class="frame-cell"><iframe src="screens/paywall.p3.html" width="402" height="874"></iframe><div class="frame-caption"><b>P3</b> dense/edge (Lifetime selected)</div></div>
+    <div class="frame-cell"><iframe src="screens/paywall.p4-loading.html" width="402" height="874"></iframe><div class="frame-caption"><b>P4</b> degraded — loading</div></div>
+    <div class="frame-cell"><iframe src="screens/paywall.p4-failed.html" width="402" height="874"></iframe><div class="frame-caption"><b>P4</b> degraded — failed</div></div>
+    <div class="frame-cell"><iframe src="screens/paywall.p4-unavailable.html" width="402" height="874"></iframe><div class="frame-caption"><b>P4</b> degraded — unavailable build</div></div>
+    <div class="frame-cell"><iframe src="screens/paywall.p5.html" width="402" height="874"></iframe><div class="frame-caption"><b>P5</b> accessibility (AX5)</div></div>
+    <div class="frame-cell"><iframe src="screens/paywall.p6.html" width="402" height="874"></iframe><div class="frame-caption"><b>P6</b> dark</div></div>
+  </div>
+</div>
+
+<div class="screen-group">
+  <h2>2 · Settings (sheet)</h2>
+  <p class="screen-note">P1 n/a: static list of controls, nothing to be cold/empty. Appearance/Purchases/Support/Legal/About sections, Done in the sheet bar only (no Cancel — nothing here needs discarding).</p>
+  <div class="row-frames">
+    <div class="frame-cell"><iframe src="screens/settings.p2.html" width="402" height="874"></iframe><div class="frame-caption"><b>P2</b> default</div></div>
+    <div class="frame-cell"><iframe src="screens/settings.p3.html" width="402" height="874"></iframe><div class="frame-caption"><b>P3</b> dense/edge (large detent, all sections)</div></div>
+    <div class="frame-cell"><iframe src="screens/settings.p4.html" width="402" height="874"></iframe><div class="frame-caption"><b>P4</b> degraded (purchases unavailable)</div></div>
+    <div class="frame-cell"><iframe src="screens/settings.p5.html" width="402" height="874"></iframe><div class="frame-caption"><b>P5</b> accessibility (AX5)</div></div>
+    <div class="frame-cell"><iframe src="screens/settings.p6.html" width="402" height="874"></iframe><div class="frame-caption"><b>P6</b> dark</div></div>
+  </div>
+</div>
+
+<div class="screen-group">
+  <h2>3 · Help (push)</h2>
+  <p class="screen-note">P1 n/a: static reference content, nothing to be cold/empty. P4 n/a: offline-safe static content, nothing to degrade.</p>
+  <div class="row-frames">
+    <div class="frame-cell"><iframe src="screens/help.p2.html" width="402" height="874"></iframe><div class="frame-caption"><b>P2</b> default (FAQ collapsed)</div></div>
+    <div class="frame-cell"><iframe src="screens/help.p3.html" width="402" height="874"></iframe><div class="frame-caption"><b>P3</b> dense/edge (all FAQ expanded)</div></div>
+    <div class="frame-cell"><iframe src="screens/help.p5.html" width="402" height="874"></iframe><div class="frame-caption"><b>P5</b> accessibility (AX5)</div></div>
+    <div class="frame-cell"><iframe src="screens/help.p6.html" width="402" height="874"></iframe><div class="frame-caption"><b>P6</b> dark</div></div>
+  </div>
+</div>
+
+<div class="screen-group">
+  <h2>4 · About (push)</h2>
+  <p class="screen-note">P1 n/a: static reference content, nothing to be cold/empty. P4 n/a: offline-safe static content, nothing to degrade.</p>
+  <div class="row-frames">
+    <div class="frame-cell"><iframe src="screens/about.p2.html" width="402" height="874"></iframe><div class="frame-caption"><b>P2</b> default</div></div>
+    <div class="frame-cell"><iframe src="screens/about.p3.html" width="402" height="874"></iframe><div class="frame-caption"><b>P3</b> dense/edge (Acknowledgments expanded)</div></div>
+    <div class="frame-cell"><iframe src="screens/about.p5.html" width="402" height="874"></iframe><div class="frame-caption"><b>P5</b> accessibility (AX5)</div></div>
+    <div class="frame-cell"><iframe src="screens/about.p6.html" width="402" height="874"></iframe><div class="frame-caption"><b>P6</b> dark</div></div>
+  </div>
+</div>
+
+<div style="height:40px;"></div>
+</body>
+</html>
