@@ -19,4 +19,4 @@ The free plan covers one blocked app. PauseFlow Pro unlocks unlimited apps and S
 Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings > Apple ID > Subscriptions.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://apps-site-six.vercel.app/apps/pauseflow/privacy
+Privacy Policy: https://iletai.dev/apps/pauseflow/privacy
