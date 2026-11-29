@@ -28,7 +28,7 @@
   },
   "subscriptionGroups": [
     {
-      "id": "21000001",
+      "id": "22635277",
       "localizations": [
         {
           "description": "",
@@ -70,7 +70,7 @@
           "productID": "com.iletai.pauseflow.dev.pro.weekly",
           "recurringSubscriptionPeriod": "P1W",
           "referenceName": "Weekly",
-          "subscriptionGroupID": "21000001",
+          "subscriptionGroupID": "22635277",
           "type": "RecurringSubscription"
         },
         {
@@ -96,7 +96,7 @@
           "productID": "com.iletai.pauseflow.dev.pro.yearly",
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "Annual",
-          "subscriptionGroupID": "21000001",
+          "subscriptionGroupID": "22635277",
           "type": "RecurringSubscription"
         }
       ]
