@@ -4,6 +4,15 @@ All notable user-facing changes. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [1.1.0]
+
+### Changed
+
+- New Duet look: warm paper canvas in light and dark, conversation-style bubbles on Home, ink primary buttons, the Breath Orb as the header mark.
+- Pause Session: "Continue · 3 min" button and an inline Close link.
+- Onboarding: no Skip before the Screen Time permission step; Skip is offered when choosing apps.
+- Rules on Home are deleted from the long-press menu instead of a swipe.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

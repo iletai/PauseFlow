@@ -1,5 +1,7 @@
 # PauseFlow — app design decisions (layer on top of bound ios-native DESIGN.md)
 
+> **1.1.0 update (Duet language)** supersedes the palette and component roles below: warm paper canvas (`#F6F7F4` / `#121513`), grey bubbles on `Surface`, ink (`Ink`/`Ink2`/`Ink3`) text, **primary action = ink capsule (`Cta`/`OnCta`)**, sage accent only for selection, toggles, tags and links, amber `NeedBg`/`NeedInk` for attention tags, hairline `Line`. Components live in `App/DesignSystem/PFComponents.swift`; full handoff: `docs/design/duet-handoff.md`. The "accent = primary action" rule below no longer applies.
+
 Direction: **Dawn Mist**. Misty pale blue-teal canvas, one sage-green accent, a round "breathing" orb motif.
 Mood: calm, unhurried, non-judgmental. References by category only (one sec = breath friction, Opal = bold stats, ScreenZen = quiet minimalism, Roots = soft nature). Copy none of them: no leaf, no flame, no gauge, no score, no streak, no gamification.
 Anti-patterns rejected up front: purple-blue AI gradient, neon, glow cards, emoji, stat dashboards, guilt copy.
