@@ -15,15 +15,13 @@ struct PaywallView: View {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failed:
-                ContentUnavailableView {
-                    Label("paywall.error.title", systemImage: "exclamationmark.circle")
-                } actions: {
+                degraded(tag: PFStatusTag(title: "paywall.error.title", systemImage: "exclamationmark.triangle", kind: .needsYou)) {
                     Button("paywall.error.action") { Task { await load() } }
                         .pfPrimaryButton()
                 }
             case .unavailable:
-                ContentUnavailableView {
-                    Label("paywall.unavailable", systemImage: "info.circle")
+                degraded(tag: PFStatusTag(title: "paywall.unavailable", systemImage: "info.circle", kind: .needsYou)) {
+                    EmptyView()
                 }
             case .ready:
                 store
@@ -34,13 +32,25 @@ struct PaywallView: View {
         .accessibilityIdentifier("paywall.root")
     }
 
+    private func degraded(tag: some View, @ViewBuilder action: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            BreathOrb(size: 88)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
+            tag.pfBubble(brief: true)
+            Spacer()
+            action()
+        }
+        .padding(20)
+    }
+
     private var store: some View {
         VStack(spacing: 0) {
             SubscriptionStoreView(groupID: Store.groupID) {
                 VStack(spacing: 16) {
                     BreathOrb(size: 120)
                     Text("paywall.title")
-                        .font(.largeTitle.bold())
+                        .font(.title.weight(.medium))
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
                 }
@@ -51,7 +61,7 @@ struct PaywallView: View {
             .storeButton(.hidden, for: .cancellation)
             .storeButton(.visible, for: .restorePurchases)
 
-            Divider().padding(.horizontal)
+            Divider().overlay(Theme.line).padding(.horizontal)
             ProductView(id: Store.lifetimeID)
                 .productViewStyle(.compact)
                 .padding()

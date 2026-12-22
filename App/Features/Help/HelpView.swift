@@ -11,7 +11,7 @@ struct HelpView: View {
                     DisclosureGroup {
                         Text(faq.answerKey)
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.ink2)
                     } label: {
                         Text(faq.questionKey)
                     }

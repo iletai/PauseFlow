@@ -26,23 +26,21 @@ struct HomeView: View {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .error:
-                RulesErrorView { Task { await load() } }
+                thread {
+                    PFStatusTag(title: "home.error.title", systemImage: "exclamationmark.triangle", kind: .needsYou)
+                        .pfBubble(brief: true)
+                    .pfReveal(0)
+                    Button("home.error.action") { Task { await load() } }
+                        .pfSecondaryButton()
+                        .accessibilityIdentifier("home.retry")
+                        .pfReveal(1)
+                }
             case .ready:
                 readyContent
             }
         }
         .background(Theme.canvas)
-        .navigationTitle("home.navigationTitle")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    router.present(sheet: .settings)
-                } label: {
-                    Label("settings.title", systemImage: "gearshape")
-                }
-                .accessibilityIdentifier("home.settings")
-            }
-        }
+        .toolbar(.hidden, for: .navigationBar)
         .sensoryFeedback(.impact(weight: .light), trigger: strictToggled)
         .sensoryFeedback(.warning, trigger: strictDenied)
         .task { await load() }
@@ -55,110 +53,153 @@ struct HomeView: View {
         } else if rules.isEmpty {
             emptyView
         } else {
-            rulesList
+            rulesThread
         }
+    }
+
+    // MARK: Thread
+
+    /// Header (orb mark + gear), centred timestamp, then the bubbles of the current state.
+    private func thread(@ViewBuilder _ content: () -> some View) -> some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                PFHeaderBar {
+                    Button {
+                        router.present(sheet: .settings)
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .accessibilityLabel(Text("settings.title"))
+                    }
+                    .buttonStyle(PFCircleButtonStyle())
+                    .accessibilityIdentifier("home.settings")
+                }
+                Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
+                    .font(.footnote)
+                    .foregroundStyle(Theme.ink3)
+                    .padding(.bottom, 4)
+                content()
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 24)
+        }
+        .scrollBounceBehavior(.basedOnSize)
     }
 
     // MARK: States
 
     private var emptyView: some View {
-        ContentUnavailableView {
-            VStack(spacing: 16) {
-                BreathOrb(size: 120)
-                Text("home.empty.title")
-                    .font(.title3.bold())
-            }
-        } description: {
+        thread {
+            Text("home.empty.title")
+                .font(.title3)
+                .pfBubble(brief: true)
+            .pfReveal(0)
             Text("home.empty.body")
-        } actions: {
+                .font(.body)
+                .foregroundStyle(Theme.ink2)
+                .pfBubble(brief: true)
+                .pfReveal(1)
+            BreathOrb(size: 120, motion: .continuous)
+                .padding(.vertical, 32)
+        }
+        .safeAreaInset(edge: .bottom) {
             Button("home.empty.action") {
                 Task { await startNewRule() }
             }
             .pfPrimaryButton()
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
             .accessibilityIdentifier("home.empty.action")
         }
         .accessibilityIdentifier("home.empty")
     }
 
     private var deniedView: some View {
-        ContentUnavailableView {
-            Label("home.denied.title", systemImage: "hourglass")
-        } description: {
-            Text("home.denied.body")
-        } actions: {
+        thread {
+            VStack(alignment: .leading, spacing: 12) {
+                PFStatusTag(title: "home.denied.title", systemImage: "hourglass", kind: .needsYou)
+                Text("home.denied.body").font(.title3)
+            }
+            .pfBubble(brief: true)
+            .pfReveal(0)
+        }
+        .safeAreaInset(edge: .bottom) {
             Button("home.denied.action") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
             .pfPrimaryButton()
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
         }
         .accessibilityIdentifier("home.denied")
     }
 
-    private var rulesList: some View {
-        List {
-            Section {
-                HomeHero(pausedToday: PauseStats().pausedToday(), saved: PauseStats().savedToday())
-            }
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
+    private var rulesThread: some View {
+        thread {
+            HomeHero(pausedToday: PauseStats().pausedToday(), saved: PauseStats().savedToday())
+                .pfBubble(brief: true)
+                .pfReveal(0)
+
+            PFThreadLabel(title: "home.rules.header")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 12)
+                .pfReveal(1)
 
             ForEach(Array(rules.enumerated()), id: \.element.id) { index, rule in
-                Section {
-                    ruleRow(rule)
-                    Toggle(isOn: strictBinding(for: rule)) {
-                        Label("home.strict", systemImage: "lock")
-                    }
-                    .frame(minHeight: Theme.minTarget)
-                } header: {
-                    if index == 0 { Text("home.rules.header") }
+                ruleBubble(rule).pfReveal(index + 2)
+                Toggle(isOn: strictBinding(for: rule)) {
+                    Label("home.strict", systemImage: "lock")
+                        .labelStyle(.pfTile)
                 }
-                .listRowBackground(Theme.surface)
+                .tint(Color.accentColor)
+                .frame(minHeight: Theme.minTarget)
+                .pfBubble()
+                .pfReveal(index + 2)
             }
-
-            Section {
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 0) {
+                Button { startStrictFocus() } label: { Text("home.startStrict") }
+                    .pfPrimaryButton()
+                    .accessibilityIdentifier("home.startStrict")
                 Button {
                     if let first = rules.first { router.present(sheet: .ruleEditor(first.id)) }
                 } label: {
-                    Text("home.editApps").frame(maxWidth: .infinity)
+                    Text("home.editApps")
                 }
-                .pfSecondaryButton()
+                .pfLinkButton()
                 .accessibilityIdentifier("home.editApps")
-
-                Button { startStrictFocus() } label: { Text("home.startStrict").frame(maxWidth: .infinity) }
-                    .pfPrimaryButton()
-                    .accessibilityIdentifier("home.startStrict")
             }
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 4)
         }
-        .pfList()
         .accessibilityIdentifier("home.rules")
     }
 
-    private func ruleRow(_ rule: Rule) -> some View {
+    private func ruleBubble(_ rule: Rule) -> some View {
         Button {
             router.present(sheet: .ruleEditor(rule.id))
         } label: {
             HStack(spacing: 12) {
-                IconTile(systemName: "slider.horizontal.3")
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 6) {
                     AppTokenLabels(selection: rule.selection, limit: 3, titleOnly: true)
-                        .font(.body)
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(Color.accentColor)
                     Text("home.rule.summary \(rule.pauseSeconds) \(rule.breakMinutes)")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.ink2)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.ink3)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: Theme.minTarget)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .swipeActions {
+        .pfBubble()
+        .contextMenu {
             Button(role: .destructive) {
                 try? repository.delete(rule)
             } label: {
@@ -215,17 +256,15 @@ struct HomeView: View {
     }
 }
 
-/// "Paused 14 times today / ~1h 20m saved" with the number set large.
+/// Brief sentence: "Paused 14 times today" with the number emphasised, plus "~1h 20m saved".
 private struct HomeHero: View {
     let pausedToday: Int
     let saved: Duration
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     private var title: AttributedString {
         var text = AttributedString(String(localized: "home.hero.title \(pausedToday)"))
         if let range = text.range(of: String(pausedToday)) {
-            text[range].font = .system(.largeTitle, design: .rounded, weight: .semibold)
+            text[range].font = .title3.bold()
         }
         return text
     }
@@ -236,17 +275,14 @@ private struct HomeHero: View {
     }
 
     var body: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16)) : AnyLayout(HStackLayout(spacing: 16))
-        layout {
-            BreathOrb(size: 88, motion: .once)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.title3)
-                Text(savedText)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.title3)
+            Text(savedText)
+                .font(.subheadline)
+                .foregroundStyle(Theme.ink2)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.hero")
     }

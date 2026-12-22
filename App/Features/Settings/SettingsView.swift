@@ -18,6 +18,8 @@ struct SettingsView: View {
             aboutSection
         }
         .pfList()
+        .labelStyle(.pfTile)
+        .foregroundStyle(Theme.ink)
         .navigationTitle("settings.title")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

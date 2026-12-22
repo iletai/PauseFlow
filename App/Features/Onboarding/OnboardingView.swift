@@ -3,8 +3,9 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// First-run flow: welcome -> Screen Time access -> choose apps -> soft paywall. Skippable at every step, no login wall.
-/// The system permission prompt only appears after the user taps "Allow Screen Time Access".
+/// First-run flow: welcome -> Screen Time access -> choose apps -> soft paywall. No login wall.
+/// The permission pre-prompt has one neutral action and no skip/later (App Review 5.1.1(iv)); Skip is offered
+/// only once access is granted (apps step). The system prompt only appears after the user taps the action.
 struct OnboardingView: View {
     /// Persisted by RootView; UI tests override it with `-hasCompletedOnboarding NO`.
     static let completedKey = "hasCompletedOnboarding"
@@ -41,13 +42,17 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                Button("onboarding.skip") { onFinish() }
-                    .frame(minWidth: Theme.minTarget, minHeight: Theme.minTarget)
-                    .accessibilityIdentifier("onboarding.skip")
+            if step == .apps {
+                HStack {
+                    Spacer()
+                    Button("onboarding.skip") { onFinish() }
+                        .font(.body)
+                        .foregroundStyle(Color.accentColor)
+                        .frame(minWidth: Theme.minTarget, minHeight: Theme.minTarget)
+                        .accessibilityIdentifier("onboarding.skip")
+                }
+                .padding(.horizontal)
             }
-            .padding(.horizontal)
 
             Group {
                 switch step {
@@ -76,15 +81,17 @@ struct OnboardingView: View {
     // MARK: Steps
 
     private var welcome: some View {
-        OnboardingPage(primary: OnboardingAction(title: "onboarding.continue", id: "onboarding.primary") { step = .permission }) {
+        OnboardingPage(primary: OnboardingAction(title: "onboarding.getStarted", id: "onboarding.primary") { step = .permission }) {
             BreathOrb(size: 220, motion: .continuous)
-            Text("onboarding.title.1")
-                .font(.largeTitle.bold())
+            Text("home.navigationTitle")
+                .font(.subheadline)
+                .foregroundStyle(Theme.ink3)
+            OnboardingTitle(key: "onboarding.title.1")
+            Text("onboarding.body.1")
+                .font(.title3)
                 .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            Label("onboarding.body.1", systemImage: "lock.shield")
-                .font(.body)
-                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+                .pfBubble()
         }
     }
 
@@ -94,30 +101,18 @@ struct OnboardingView: View {
             OnboardingPage(primary: OnboardingAction(title: "home.denied.action", id: "onboarding.settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }) {
-                IconTile(systemName: "hourglass", large: true)
-                Text("home.denied.title")
-                    .font(.largeTitle.bold())
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text("home.denied.body")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                OnboardingGlyph()
+                OnboardingTitle(key: "home.denied.title")
+                Text("home.denied.body").font(.title3).pfBubble()
             }
             .accessibilityIdentifier("onboarding.denied")
         } else {
-            OnboardingPage(primary: OnboardingAction(title: "onboarding.allow", id: "onboarding.allow") {
+            OnboardingPage(primary: OnboardingAction(title: "onboarding.continue", id: "onboarding.allow") {
                 Task { await requestAccess() }
             }) {
-                IconTile(systemName: "hourglass", large: true)
-                Text("onboarding.title.2")
-                    .font(.largeTitle.bold())
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text("onboarding.body.2")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                OnboardingGlyph()
+                OnboardingTitle(key: "onboarding.title.2")
+                Text("onboarding.body.2").font(.title3).pfBubble()
             }
         }
     }
@@ -127,37 +122,35 @@ struct OnboardingView: View {
             primary: OnboardingAction(title: "onboarding.continue", id: "onboarding.apps.continue", disabled: selection.itemCount == 0) {
                 Task { await saveAndContinue() }
             },
-            secondary: OnboardingAction(title: "onboarding.chooseApps", id: "onboarding.secondary") { isPickingApps = true }
+            secondary: OnboardingAction(title: "onboarding.chooseApps", id: "onboarding.secondary") { isPickingApps = true },
+            topAligned: true
         ) {
-            Text("onboarding.title.3")
-                .font(.largeTitle.bold())
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            Text("onboarding.body.3")
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("onboarding.title.3")
+                    .font(.title.weight(.medium))
+                    .accessibilityAddTraits(.isHeader)
+                Text("onboarding.body.3")
+                    .font(.title3)
+                    .foregroundStyle(Theme.ink2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             if pickerReturnedEmpty {
                 VStack(spacing: 8) {
                     Text("onboarding.apps.error.title").font(.headline)
                     Text("onboarding.apps.error.body")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.ink2)
                     Button("onboarding.apps.error.action") { isPickingApps = true }
                         .frame(minHeight: Theme.minTarget)
                 }
                 .multilineTextAlignment(.center)
                 .accessibilityIdentifier("onboarding.apps.error")
             } else if selection.itemCount > 0 {
+                PFStatusTag(title: "onboarding.selected \(selection.itemCount)", systemImage: "checkmark")
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 AppTokenLabels(selection: selection, limit: 5)
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.surface, in: .rect(cornerRadius: 20, style: .continuous))
-                Text("onboarding.selected \(selection.itemCount)")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .pfBubble()
             }
         }
     }
@@ -196,10 +189,31 @@ struct OnboardingAction {
     let run: () -> Void
 }
 
-/// Shared layout: scrolling content centred, buttons pinned to the bottom (one primary action per screen).
+private struct OnboardingTitle: View {
+    let key: LocalizedStringKey
+
+    var body: some View {
+        Text(key)
+            .font(.title.weight(.medium))
+            .multilineTextAlignment(.center)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+private struct OnboardingGlyph: View {
+    var body: some View {
+        Image(systemName: "hourglass")
+            .font(.system(.largeTitle, weight: .regular))
+            .foregroundStyle(Theme.ink)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Shared layout: scrolling content (centred, or top-aligned), buttons pinned to the bottom (one primary action per screen).
 private struct OnboardingPage<Content: View>: View {
     let primary: OnboardingAction
     var secondary: OnboardingAction?
+    var topAligned = false
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -209,25 +223,26 @@ private struct OnboardingPage<Content: View>: View {
                     VStack(spacing: 24) {
                         content
                     }
-                    .padding(.horizontal, 24)
-                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+                    .padding(.horizontal, 20)
+                    .padding(.top, topAligned ? 24 : 0)
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: topAligned ? .top : .center)
                 }
                 .scrollBounceBehavior(.basedOnSize)
             }
 
-            VStack(spacing: 12) {
-                if let secondary {
-                    Button(action: secondary.run) { Text(secondary.title).frame(maxWidth: .infinity) }
-                        .pfSecondaryButton()
-                        .accessibilityIdentifier(secondary.id)
-                }
-                Button(action: primary.run) { Text(primary.title).frame(maxWidth: .infinity) }
+            VStack(spacing: 0) {
+                Button(action: primary.run) { Text(primary.title) }
                     .pfPrimaryButton()
                     .disabled(primary.disabled)
                     .accessibilityIdentifier(primary.id)
+                if let secondary {
+                    Button(action: secondary.run) { Text(secondary.title) }
+                        .pfLinkButton()
+                        .accessibilityIdentifier(secondary.id)
+                }
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
         }
     }
 }

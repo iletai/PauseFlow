@@ -12,22 +12,28 @@ struct PurchasesSection: View {
             if !available {
                 Label("paywall.unavailable", systemImage: "info.circle")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.ink2)
                     .accessibilityIdentifier("settings.purchases.unavailable")
             }
             if !isPro {
-                NavigationLink("settings.viewPlans") {
+                NavigationLink {
                     PaywallView()
+                } label: {
+                    Label("settings.viewPlans", systemImage: "lock")
                 }
                 .disabled(!available)
             }
-            Button("settings.restorePurchases") {
+            Button {
                 Task { try? await AppStore.sync() }
+            } label: {
+                Label("settings.restorePurchases", systemImage: "arrow.clockwise")
             }
             .disabled(!available)
             if isPro, let url = URL(string: "https://apps.apple.com/account/subscriptions") {
-                Link("settings.manageSubscription", destination: url)
-                    .disabled(!available)
+                Link(destination: url) {
+                    Label("settings.manageSubscription", systemImage: "slider.horizontal.3")
+                }
+                .disabled(!available)
             }
         } header: {
             Text("settings.purchases")

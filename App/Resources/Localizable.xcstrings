@@ -2181,6 +2181,23 @@
           }
         }
       }
+    },
+    "pause.continueWithBreak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue · %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục · %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

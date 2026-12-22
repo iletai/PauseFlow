@@ -9,7 +9,7 @@ struct AboutView: View {
                 if let copyright = AppInfo.copyright {
                     Text(copyright)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.ink2)
                 }
             }
             .listRowBackground(Theme.surface)
@@ -19,7 +19,7 @@ struct AboutView: View {
             Section("about.acknowledgments") {
                 Text("about.acknowledgments.body")
                     .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.ink2)
             }
             .listRowBackground(Theme.surface)
         }

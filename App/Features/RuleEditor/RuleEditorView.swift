@@ -78,12 +78,12 @@ struct RuleEditorView: View {
                             Text("rule.gate.title").font(.headline)
                             Text("rule.gate.body")
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.ink2)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(Theme.ink3)
                             .accessibilityHidden(true)
                     }
                     .frame(minHeight: Theme.minTarget)
@@ -99,36 +99,37 @@ struct RuleEditorView: View {
         .listRowBackground(Theme.surface)
     }
 
+    @ViewBuilder
     private var timingSection: some View {
-        Section {
-            LabeledContent("rule.pauseDuration") {
-                Picker("rule.pauseDuration", selection: $draft.pauseSeconds) {
-                    ForEach(RuleOptions.pauseSeconds, id: \.self) { seconds in
-                        Text(LocalizedStringKey("rule.pause." + String(seconds))).tag(seconds)
-                    }
+        Section("rule.pauseDuration") {
+            Picker("rule.pauseDuration", selection: $draft.pauseSeconds) {
+                ForEach(RuleOptions.pauseSeconds, id: \.self) { seconds in
+                    Text(LocalizedStringKey("rule.pause." + String(seconds))).tag(seconds)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
             }
-            .frame(minHeight: Theme.minTarget)
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
+        }
 
+        Section {
             Toggle("rule.intention", isOn: $draft.intentionPrompt)
                 .frame(minHeight: Theme.minTarget)
-
-            LabeledContent("rule.breakTimer") {
-                Picker("rule.breakTimer", selection: $draft.breakMinutes) {
-                    ForEach(RuleOptions.breakMinutes, id: \.self) { minutes in
-                        Text(LocalizedStringKey("rule.break." + String(minutes))).tag(minutes)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
-            }
-            .frame(minHeight: Theme.minTarget)
         }
         .listRowBackground(Theme.surface)
+
+        Section("rule.breakTimer") {
+            Picker("rule.breakTimer", selection: $draft.breakMinutes) {
+                ForEach(RuleOptions.breakMinutes, id: \.self) { minutes in
+                    Text(LocalizedStringKey("rule.break." + String(minutes))).tag(minutes)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
+        }
     }
 
     private var strictSection: some View {
@@ -145,7 +146,7 @@ struct RuleEditorView: View {
                         Text("rule.bedtime")
                         Text("rule.bedtime.value")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.ink2)
                     }
                 } icon: {
                     Image(systemName: "moon")
@@ -153,6 +154,7 @@ struct RuleEditorView: View {
             }
             .frame(minHeight: Theme.minTarget)
         }
+        .labelStyle(.pfTile)
         .listRowBackground(Theme.surface)
     }
 

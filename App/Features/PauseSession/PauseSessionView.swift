@@ -35,42 +35,29 @@ private struct PauseSessionContent: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    orb
-                    VStack(spacing: 8) {
-                        Text("pause.title")
-                            .font(.largeTitle.bold())
-                            .accessibilityAddTraits(.isHeader)
-                        Text("pause.subtitle")
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                    }
-                    .multilineTextAlignment(.center)
+        ScrollView {
+            VStack(spacing: 24) {
+                orb
+                VStack(spacing: 8) {
+                    Text("pause.title")
+                        .font(.title.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("pause.subtitle")
+                        .font(.title3)
+                        .foregroundStyle(Theme.ink2)
+                }
+                .multilineTextAlignment(.center)
 
-                    if model.requiresReason || model.isLocked {
-                        reasons
-                    }
-                }
-                .padding(.horizontal)
-            }
-            .background(Theme.canvas)
-            .safeAreaInset(edge: .bottom) { footer }
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button {
-                        PauseStats().record(skipped: true)
-                        dismiss()
-                    } label: {
-                        Label("pause.close", systemImage: "xmark")
-                            .labelStyle(.iconOnly)
-                    }
-                    .accessibilityIdentifier("pause.close")
+                if model.requiresReason || model.isLocked {
+                    reasons
                 }
             }
-            .toolbarBackground(.hidden, for: .navigationBar)
+            .padding(.horizontal, 20)
+            .padding(.top, 24)
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Theme.canvas)
+        .safeAreaInset(edge: .bottom) { footer }
         .sensoryFeedback(.success, trigger: completed)
         .alert("pause.break.error", isPresented: $breakFailed) {
             Button("home.error.action") { complete() }
@@ -84,6 +71,7 @@ private struct PauseSessionContent: View {
             .overlay {
                 Text(verbatim: String(model.remaining))
                     .font(.system(size: countdownSize, weight: .light, design: .rounded))
+                    .foregroundStyle(Theme.ink)
                     .contentTransition(.numericText(countsDown: true))
                     .animation(.default, value: model.remaining)
                     .minimumScaleFactor(0.5)
@@ -93,8 +81,9 @@ private struct PauseSessionContent: View {
     }
 
     private var reasons: some View {
-        VStack(spacing: 12) {
-            ForEach(PauseReason.allCases) { item in
+        VStack(spacing: 0) {
+            ForEach(Array(PauseReason.allCases.enumerated()), id: \.element) { index, item in
+                if index > 0 { Divider().padding(.leading, 20) }
                 Button {
                     model.reason = item
                 } label: {
@@ -107,35 +96,46 @@ private struct PauseSessionContent: View {
                                 .accessibilityHidden(true)
                         }
                     }
-                    .padding(.horizontal)
-                    .frame(maxWidth: .infinity, minHeight: Theme.minTarget, alignment: .leading)
-                    .background(Theme.surface, in: .capsule)
-                    .contentShape(.capsule)
+                    .padding(.horizontal, 20)
+                    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .disabled(model.isLocked)
                 .accessibilityAddTraits(model.reason == item ? .isSelected : [])
             }
         }
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.bubbleRadius, style: .continuous))
     }
 
-    @ViewBuilder
     private var footer: some View {
-        Group {
+        VStack(spacing: 0) {
             if model.isLocked {
                 Label("pause.strict.locked", systemImage: "lock")
                     .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.ink2)
                     .padding(.vertical, 12)
             } else {
-                Button { complete() } label: { Text("pause.continue").frame(maxWidth: .infinity) }
+                Button { complete() } label: { Text("pause.continueWithBreak \(breakText)") }
                     .pfPrimaryButton()
                     .disabled(!model.canContinue)
                     .accessibilityIdentifier("pause.continue")
             }
+            Button("pause.close") {
+                PauseStats().record(skipped: true)
+                dismiss()
+            }
+            .pfLinkButton()
+            .accessibilityIdentifier("pause.close")
         }
-        .padding(.horizontal)
-        .padding(.bottom, 8)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 4)
+        .background(Theme.canvas)
+    }
+
+    private var breakText: String {
+        let key = "rule.break.\(rule.breakMinutes)"  // plain String, so the key is looked up verbatim
+        return String(localized: String.LocalizationValue(key))
     }
 
     private func complete() {

@@ -3,7 +3,7 @@ import ManagedSettings
 import ManagedSettingsUI
 import UIKit
 
-/// Dawn Mist shield. Only the slots ShieldConfiguration supports: icon, title, subtitle, two buttons,
+/// Duet shield (paper canvas, ink button). Only the slots ShieldConfiguration supports: icon, title, subtitle, two buttons,
 /// primary button colour, blur style and background colour.
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     override func configuration(shielding application: Application) -> ShieldConfiguration {
@@ -24,17 +24,20 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
     private func configuration(for rule: PlannedRule?) -> ShieldConfiguration {
         let accent = UIColor(named: "Sage") ?? .systemGreen
-        let onAccent = UIColor(named: "OnAccent") ?? .white
+        let ink = UIColor(named: "Ink") ?? .label
+        let ink2 = UIColor(named: "Ink2") ?? .secondaryLabel
+        let cta = UIColor(named: "Cta") ?? .label
+        let onCta = UIColor(named: "OnCta") ?? .systemBackground
         // Strict Mode (or bedtime window): no secondary button, so there is no skip.
         let strict = rule?.isStrict() ?? false
         return ShieldConfiguration(
             backgroundBlurStyle: .systemUltraThinMaterial,
             backgroundColor: UIColor(named: "Canvas"),
             icon: UIImage(named: "ShieldIcon"),
-            title: ShieldConfiguration.Label(text: String(localized: "shield.title"), color: .label),
-            subtitle: ShieldConfiguration.Label(text: String(localized: "shield.subtitle"), color: .secondaryLabel),
-            primaryButtonLabel: ShieldConfiguration.Label(text: String(localized: "shield.primary"), color: onAccent),
-            primaryButtonBackgroundColor: accent,
+            title: ShieldConfiguration.Label(text: String(localized: "shield.title"), color: ink),
+            subtitle: ShieldConfiguration.Label(text: String(localized: "shield.subtitle"), color: ink2),
+            primaryButtonLabel: ShieldConfiguration.Label(text: String(localized: "shield.primary"), color: onCta),
+            primaryButtonBackgroundColor: cta,
             secondaryButtonLabel: strict ? nil : ShieldConfiguration.Label(text: String(localized: "shield.secondary"), color: accent)
         )
     }
