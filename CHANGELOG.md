@@ -4,6 +4,10 @@ All notable user-facing changes. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Fixed
+
+- Tapping the pause notification no longer closes the app.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

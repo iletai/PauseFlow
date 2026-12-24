@@ -26,11 +26,27 @@ final class PauseRequestCenter: NSObject, UNUserNotificationCenterDelegate {
         requestedRuleID = id
     }
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        guard let id = PauseRequest.ruleID(from: response.notification.request.content.userInfo) else { return }
-        await MainActor.run {
-            ShieldPlanStore().pendingPauseRuleID = nil
-            requestedRuleID = id
+    /// Completion-handler form on purpose: with the `async` form the system's completion runs on a background
+    /// thread, and UIKit then aborts the app (TestFlight crash, 28 Nov 2026).
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        open(ruleID: PauseRequest.ruleID(from: response.notification.request.content.userInfo), then: completionHandler)
+    }
+
+    /// Presents the rule's Pause Session, then calls `completion` once, always on the main thread.
+    nonisolated func open(ruleID: UUID?, store: ShieldPlanStore = ShieldPlanStore(), then completion: @escaping () -> Void) {
+        // Called exactly once, on the main actor, so handing it across the @Sendable boundary is safe.
+        nonisolated(unsafe) let finish = completion
+        nonisolated(unsafe) let store = store
+        Task { @MainActor in
+            if let ruleID {
+                store.pendingPauseRuleID = nil
+                requestedRuleID = ruleID
+            }
+            finish()
         }
     }
 }
