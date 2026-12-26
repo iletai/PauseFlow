@@ -34,11 +34,11 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundBlurStyle: .systemUltraThinMaterial,
             backgroundColor: UIColor(named: "Canvas"),
             icon: UIImage(named: "ShieldIcon"),
-            title: ShieldConfiguration.Label(text: String(localized: "shield.title"), color: ink),
-            subtitle: ShieldConfiguration.Label(text: String(localized: "shield.subtitle"), color: ink2),
-            primaryButtonLabel: ShieldConfiguration.Label(text: String(localized: "shield.primary"), color: onCta),
+            title: ShieldConfiguration.Label(text: AppLanguage.text("shield.title"), color: ink),
+            subtitle: ShieldConfiguration.Label(text: AppLanguage.text("shield.subtitle"), color: ink2),
+            primaryButtonLabel: ShieldConfiguration.Label(text: AppLanguage.text("shield.primary"), color: onCta),
             primaryButtonBackgroundColor: cta,
-            secondaryButtonLabel: strict ? nil : ShieldConfiguration.Label(text: String(localized: "shield.secondary"), color: accent)
+            secondaryButtonLabel: strict ? nil : ShieldConfiguration.Label(text: AppLanguage.text("shield.secondary"), color: accent)
         )
     }
 }

@@ -80,6 +80,7 @@ struct AppCoverView: View {
 
 /// Settings owns a nested router so Help and About push inside the sheet.
 struct SettingsContainer: View {
+    @Environment(LanguageSwitch.self) private var language
     @State private var router = AppRouter()
 
     var body: some View {
@@ -90,5 +91,8 @@ struct SettingsContainer: View {
             sheet: { _ in EmptyView() },
             cover: { _ in EmptyView() }
         )
+        // Bars are made anew in the new language; the sheet itself stays open.
+        .id(language.inUse)
+        .dropdownHost()
     }
 }

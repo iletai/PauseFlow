@@ -44,7 +44,7 @@ Heavy builds and screenshots run on GitHub Actions, not locally.
 - **Permissions:** request at the moment of use with a specific purpose string. A custom pre-permission screen has one button ("Continue"/"Next") and no cancel/close.
 - **No placeholder content:** no Lorem Ipsum, "coming soon", dead links, or endless spinners in a submitted build (Guideline 2.1).
 - **Accessibility:** Dynamic Type, VoiceOver labels on custom controls, 44×44 pt touch targets, contrast in light/dark/increase-contrast, Reduce Motion respected.
-- **Localization:** all user-facing copy goes through `Localizable.xcstrings` (vi + en); permission strings through `InfoPlist.xcstrings`.
+- **Localization:** all user-facing copy goes through `Localizable.xcstrings` (vi, en, es, de, ja, fr, pt-BR); outside of `Text`, use `AppLanguage.text(_:)` so the in-app language choice holds; permission strings through `InfoPlist.xcstrings`.
 - **States:** every async screen has loading, empty, error, and offline states.
 
 ## Conventions

@@ -262,7 +262,7 @@ private struct HomeHero: View {
     let saved: Duration
 
     private var title: AttributedString {
-        var text = AttributedString(String(localized: "home.hero.title \(pausedToday)"))
+        var text = AttributedString(AppLanguage.text("home.hero.title \(pausedToday)"))
         if let range = text.range(of: String(pausedToday)) {
             text[range].font = .title3.bold()
         }
@@ -270,8 +270,8 @@ private struct HomeHero: View {
     }
 
     private var savedText: String {
-        let formatted = saved.formatted(.units(allowed: [.hours, .minutes], width: .narrow))
-        return String(localized: "home.hero.subtitle \(formatted)")
+        let formatted = saved.formatted(.units(allowed: [.hours, .minutes], width: .narrow).locale(AppLanguage.locale))
+        return AppLanguage.text("home.hero.subtitle \(formatted)")
     }
 
     var body: some View {

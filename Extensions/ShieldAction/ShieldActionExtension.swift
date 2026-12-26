@@ -39,8 +39,8 @@ final class ShieldActionExtension: ShieldActionDelegate {
 
     private func postPauseNotification(ruleID: UUID, completion: @escaping () -> Void) {
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "shield.title")
-        content.body = String(localized: "shield.subtitle")
+        content.title = AppLanguage.text("shield.title")
+        content.body = AppLanguage.text("shield.subtitle")
         content.userInfo = PauseRequest.userInfo(for: ruleID)
         content.interruptionLevel = .timeSensitive
         let request = UNNotificationRequest(identifier: "pause-\(ruleID.uuidString)", content: content, trigger: nil)

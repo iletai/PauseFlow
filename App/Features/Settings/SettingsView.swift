@@ -2,15 +2,17 @@ import StoreKit
 import SwiftUI
 import UIKit
 
-/// Settings hub: appearance, purchases, support, legal links, about. Lives in a sheet with its own router (Help/About push inside it).
+/// Settings hub: language, appearance, purchases, support, legal links, about. Lives in a sheet with its own router (Help/About push inside it).
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(LanguageSwitch.self) private var language
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.system.rawValue
 
     var body: some View {
         Form {
+            languageSection
             appearanceSection
             PurchasesSection()
             supportSection
@@ -28,6 +30,30 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.done")
             }
         }
+    }
+
+    private var languageSection: some View {
+        Section {
+            HStack(spacing: 12) {
+                Label("settings.language", systemImage: "globe")
+                Spacer(minLength: 0)
+                DropdownPicker(
+                    title: AppLanguage.text("settings.language"),
+                    selection: Binding(get: { language.chosen }, set: { language.choose($0) }),
+                    options: AppLanguage.allCases.map { item in
+                        .init(
+                            value: item, title: item.name,
+                            detail: item == .system ? AppLanguage.phone?.name : nil,
+                            badge: item.letter, symbol: item == .system ? "iphone" : nil
+                        )
+                    }
+                )
+                .accessibilityIdentifier("settings.language")
+            }
+        } footer: {
+            if language.inUse != language.atStart { Text("settings.language.note") }
+        }
+        .listRowBackground(Theme.surface)
     }
 
     private var appearanceSection: some View {
@@ -116,4 +142,5 @@ struct SettingsView: View {
     NavigationStack {
         SettingsView()
     }
+    .environment(LanguageSwitch())
 }

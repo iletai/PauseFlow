@@ -135,7 +135,7 @@ private struct PauseSessionContent: View {
 
     private var breakText: String {
         let key = "rule.break.\(rule.breakMinutes)"  // plain String, so the key is looked up verbatim
-        return String(localized: String.LocalizationValue(key))
+        return AppLanguage.text(String.LocalizationValue(key))
     }
 
     private func complete() {

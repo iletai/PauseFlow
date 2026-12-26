@@ -8,7 +8,7 @@ struct SmokeTests {
     }
 
     @Test func baselineScreensBuild() {
-        _ = SettingsView()
+        _ = SettingsView().environment(LanguageSwitch())
         _ = HelpView()
         _ = AboutView()
         _ = PaywallView()
